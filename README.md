@@ -8,6 +8,23 @@
 </a>
 </p>
 
+## Podcasts I've been on
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://www.youtube.com/watch?v=JCAs8HFpbR0"><img src="assets/podcast-berlin-elsewhere.jpg" width="100%" alt="How to actually get hired in Germany"></a>
+<h3><a href="https://www.youtube.com/watch?v=JCAs8HFpbR0">How to actually get hired in Germany</a></h3>
+<p>Berlin &amp; Elsewhere Podcast</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://www.youtube.com/watch?v=fYqzE2x6tjk"><img src="assets/podcast-peritus.jpg" width="100%" alt="How to fix the broken recruitment process"></a>
+<h3><a href="https://www.youtube.com/watch?v=fYqzE2x6tjk">How to fix the broken recruitment process</a></h3>
+<p>Tea Time Talent Acquisition, by Peritus Partners</p>
+</td>
+</tr>
+</table>
+
 # Elman Huseynov, Engineering Leader in Berlin
 
 I build engineering teams from zero, grow the people in them and stay close to the code. I also build AI products and help companies hire Developers.
@@ -92,23 +109,6 @@ Write to me on [LinkedIn](https://linkedin.com/in/huseyn0w).
 <p>Open-source engineering practices for Claude Code, Codex, Copilot, Cursor and Antigravity. Loaded only when a task needs it.</p>
 <p><sub>Skills · Hooks · Bash · Node</sub></p>
 <p><a href="https://elman.group/projects/agenticdevelopmentkit/">Open</a> · <a href="https://github.com/huseyn0w/agentic-development-kit">Source</a></p>
-</td>
-</tr>
-</table>
-
-## Podcasts I've been on
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://www.youtube.com/watch?v=JCAs8HFpbR0"><img src="assets/podcast-berlin-elsewhere.jpg" width="100%" alt="How to actually get hired in Germany"></a>
-<h3><a href="https://www.youtube.com/watch?v=JCAs8HFpbR0">How to actually get hired in Germany</a></h3>
-<p>Berlin &amp; Elsewhere Podcast</p>
-</td>
-<td width="50%" valign="top">
-<a href="https://www.youtube.com/watch?v=fYqzE2x6tjk"><img src="assets/podcast-peritus.jpg" width="100%" alt="How to fix the broken recruitment process"></a>
-<h3><a href="https://www.youtube.com/watch?v=fYqzE2x6tjk">How to fix the broken recruitment process</a></h3>
-<p>Tea Time Talent Acquisition, by Peritus Partners</p>
 </td>
 </tr>
 </table>
