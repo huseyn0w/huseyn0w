@@ -6,7 +6,7 @@ I'm Elman Huseynov, an Engineering Leader in Berlin. I'm open to Engineering Lea
 
 ## What you get if you hire me
 
-- **A team that starts from nothing and delivers.** I was the First Engineer of the AdTech team at Zalando. I hired for it, set its technical direction and lead it today.
+- **A new team that delivers.** I was the Founding Engineer of the Brand Marketing AdTech team at Zalando. I hired for it, set its technical direction and lead it today.
 - **Specialists who work as one team.** I've worked with Full Stack, Data, Machine Learning and DevOps Engineers, and with Product Managers. I know what each of them needs from the others.
 - **Engineers who grow.** I've helped people move from Junior to Mid-Level and from Mid-Level to Senior, with clear plans and honest feedback.
 - **Fewer surprises.** I bring in monitoring, blameless post-mortems and a shared definition of done, so the team hears about a problem before its stakeholders do.
@@ -15,7 +15,7 @@ I'm Elman Huseynov, an Engineering Leader in Berlin. I'm open to Engineering Lea
 
 ## At a glance
 
-| Now | Leading an AdTech team in Brand Marketing at Zalando |
+| Now | Leading the Brand Marketing AdTech team at Zalando |
 |:---|:---|
 | **Before** | Shopify, Scoutbee, Pineparks |
 | **Background** | Full Stack Engineer since 2015 |
@@ -30,7 +30,7 @@ I'm Elman Huseynov, an Engineering Leader in Berlin. I'm open to Engineering Lea
 
 **Cross-functional team:** Junior, Mid-Level and Senior Full Stack Engineers, Data Engineers and a Product Manager.
 
-I joined as the Founding Engineer of the AdTech team in Brand Marketing and built the team from zero. Today I lead it: planning, priorities, stakeholders, hiring and technical direction. I still write code.
+I was the Founding Engineer of the Brand Marketing AdTech team. Today I lead it: planning, priorities, stakeholders, hiring and technical direction. I still write code.
 
 ### Shopify, 2022 to 2023
 

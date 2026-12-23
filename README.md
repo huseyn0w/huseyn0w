@@ -3,7 +3,7 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/story-dark-mobile.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/story-light.svg">
-  <img src="assets/story-dark.svg" width="100%" alt="Elman Huseynov, Engineering Leader, Founder and Senior Full Stack Engineer in Berlin. Animated story: born in Baku, Freelance Developer from 2015, Pineparks, moved to Berlin in 2020, Scoutbee, Shopify Balance, Founding Engineer of the AdTech team in Brand Marketing at Zalando. Founder of Elman Group, LearnByPractice, SmartHiring and BerlinArea. Leads cross-functional teams. Builds AI products: Agentic CMS, WordMCPress, Agentic Development Kit. Open to podcasts, technical hiring and interviewer training, AI adoption for business, and Engineering Leadership roles in Berlin and London.">
+  <img src="assets/story-dark.svg" width="100%" alt="Elman Huseynov, Engineering Leader, Founder and Senior Full Stack Engineer in Berlin. Animated story: born in Baku, Freelance Developer from 2015, Pineparks, moved to Berlin in 2020, Scoutbee, Shopify Balance, Founding Engineer of the Brand Marketing AdTech team at Zalando. Founder of Elman Group, LearnByPractice, SmartHiring and BerlinArea. Leads cross-functional teams. Builds AI products: Agentic CMS, WordMCPress, Agentic Development Kit. Open to podcasts, technical hiring and interviewer training, AI adoption for business, and Engineering Leadership roles in Berlin and London.">
 </picture>
 </a>
 </p>
@@ -14,7 +14,7 @@ I build engineering teams from zero, grow the people in them and stay close to t
 
 I've led and worked in cross-functional teams at 3 companies:
 
-- <img src="assets/logo-zalando.svg" height="18" align="absmiddle" alt=""> **Zalando:** I was the Founding Engineer of the AdTech team in Brand Marketing, and I lead it today. My team: Junior, Mid-Level and Senior Full Stack Engineers, Data Engineers and a Product Manager.
+- <img src="assets/logo-zalando.svg" height="18" align="absmiddle" alt=""> **Zalando:** I was the Founding Engineer of the Brand Marketing AdTech team, and I lead it today. My team: Junior, Mid-Level and Senior Full Stack Engineers, Data Engineers and a Product Manager.
 - <img src="assets/logo-shopify.svg" height="18" align="absmiddle" alt=""> **Shopify:** I built real-time features for Shopify Balance. My team: Senior Full Stack Engineers with a frontend focus, and DevOps.
 - <img src="assets/logo-scoutbee.svg" height="18" align="absmiddle" alt=""> **Scoutbee:** I was a Team Lead at this AI procurement startup. My team: Full Stack Engineers and Machine Learning Specialists.
 
@@ -140,11 +140,11 @@ Also: [Standout CV](https://cv.helloelman.com), a 3D flight from Baku to Berlin 
 
 ### Who is Elman Huseynov?
 
-Elman Huseynov is an Engineering Leader, Founder and Senior Full Stack Engineer in Berlin, Germany. He leads an AdTech team in Brand Marketing at Zalando and founded Elman Group, LearnByPractice and SmartHiring. He was born in Baku, Azerbaijan, and has built software since 2015.
+Elman Huseynov is an Engineering Leader, Founder and Senior Full Stack Engineer in Berlin, Germany. He leads the Brand Marketing AdTech team at Zalando and founded Elman Group, LearnByPractice and SmartHiring. He was born in Baku, Azerbaijan, and has built software since 2015.
 
 ### Why work with him?
 
-He built an engineering team at Zalando from zero and leads it today. He has worked with Full Stack, Data, Machine Learning and DevOps Engineers, so he can connect people with different skills. He has run 100+ technical interviews, and he builds open-source AI products himself.
+He was the Founding Engineer of the Brand Marketing AdTech team at Zalando and leads it today. He has worked with Full Stack, Data, Machine Learning and DevOps Engineers, so he can connect people with different skills. He has run 100+ technical interviews, and he builds open-source AI products himself.
 
 ### What does he help companies with?
 

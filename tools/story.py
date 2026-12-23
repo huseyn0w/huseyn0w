@@ -33,7 +33,7 @@ SCENES = [                  # seconds, small label, headline lines, text lines, 
     (4.0, "Germany, 2020", ["I moved", "to Berlin"], ["I've lived and worked here since."], "de", None, "berlin"),
     (4.0, "2020 to 2022, cross-functional team", ["Scoutbee"], ["I led Full Stack Engineers and", "Machine Learning Specialists", "at an AI procurement startup."], None, "scoutbee", "hive"),
     (4.0, "2022 to 2023, cross-functional team", ["Shopify"], ["I built Shopify Balance features with", "Senior Full Stack Engineers", "and DevOps."], None, "shopify", "bag"),
-    (4.0, "Since 2023, cross-functional team", ["Zalando"], ["I built the AdTech team from zero", "and lead it: Junior to Senior Engineers,", "Data Engineers, a Product Manager."], None, "zalando", "shirt"),
+    (4.0, "Since 2023, cross-functional team", ["Zalando"], ["I was the Founding Engineer of the", "Brand Marketing AdTech team. I lead it:", "Junior to Senior Engineers,", "Data Engineers, a Product Manager."], None, "zalando", "shirt"),
 
     (3.6, "", ["My Working", "Stack"], [], None, None, "chapter"),
     *STACK,
