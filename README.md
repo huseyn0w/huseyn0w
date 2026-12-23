@@ -1,7 +1,6 @@
 <p>
 <a href="https://elman.group">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/story-light-mobile.svg">
   <source media="(max-width: 600px)" srcset="assets/story-dark-mobile.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/story-light.svg">
   <img src="assets/story-dark.svg" width="100%" alt="Elman Huseynov, Engineering Leader, Founder and Senior Full Stack Engineer in Berlin. Animated story: born in Baku, Freelance Developer from 2015, Pineparks, moved to Berlin in 2020, Scoutbee, Shopify Balance, Founding Engineer of the AdTech team in Brand Marketing at Zalando. Founder of Elman Group, LearnByPractice, SmartHiring and BerlinArea. Leads cross-functional teams. Builds AI products: Agentic CMS, WordMCPress, Agentic Development Kit. Open to podcasts, technical hiring and interviewer training, AI adoption for business, and Engineering Leadership roles in Berlin and London.">
