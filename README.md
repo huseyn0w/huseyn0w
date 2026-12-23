@@ -1,46 +1,166 @@
-<h1 align="center">Hi 👋, I'm Elman Huseynov</h1>
-<h3 align="center">Engineering Lead, based in Berlin</h3>
-
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=huseyn0w&label=Profile%20views&color=9394b0&style=flat" alt="huseyn0w" /> </p>
-
-- 🚀 My products and startups live at [elman.group](https://elman.group)
-
-- 📄 My CV in two places: [cv.helloelman.com](https://cv.helloelman.com) (interactive 3D version, with a PDF download) and [helloelman.com](https://helloelman.com) (career, services, blog)
-
-- 📝 I write on [Substack](https://elmantech.substack.com/) and record on [YouTube](https://www.youtube.com/@ElmanTechnology)
-
-- 🛠 Currently building: Agentic CMS, the Agentic Development Kit, ArchitectPath and AlgoPath
-
-- 💬 Ask me about anything you are interested in :)
-
-<h3 align="left">Featured projects:</h3>
-
-| Project | Description | Tech |
-| --- | --- | --- |
-| [**Agentic CMS**](https://elman.group/agentic-cms/) · [repo](https://github.com/huseyn0w/agentic-cms) | Open-source, AI-first CMS you drive from Claude Desktop, ChatGPT or any MCP client. One product built across 5 stacks (3 mature, 2 early), converging on a single feature canon: posts, pages, media, threaded comments, full-text search, i18n, SEO. | Next.js · NestJS · Django · Laravel · Go · Kotlin/Spring |
-| [**WordMCPress**](https://elman.group/wordmcpress/) | WordPress plugin that gives AI agents typed, capability-gated access to a site over MCP. 115 abilities across 18 domains: posts, Gutenberg blocks, WooCommerce, ACF, WPML, SEO, image optimization, server admin. Users are read-only by design. | PHP · WordPress · MCP |
-| [**Agentic Development Kit**](https://elman.group/agentic-development-kit/) · [repo](https://github.com/huseyn0w/agentic-development-kit) | One canonical set of engineering practices, written once and loaded only when a task needs them. Serves Claude Code, Codex, Copilot, Cursor and Antigravity from the same skills, plus a tool-agnostic test gate on `git push`. | Skills · Hooks · Bash · Node |
-| [**Standout CV**](https://cv.helloelman.com) | My interactive CV. The camera flies over a low-poly map of Azerbaijan, down to Baku, then on to Berlin as the years tick by. Semantic, accessible HTML underneath for search engines and anyone without WebGL. | TypeScript · three.js · GSAP · Vite |
-| [**ArchitectPath**](https://elman.group/architect-path/) | A 133-step, build-in-public path from an empty machine to a multi-cloud Zero-Trust system, ending with 26 real big-company outages rebuilt in miniature. | Cloud · Security · Systems |
-| [**AlgoPath**](https://algopath.pro) | Data structures and algorithms taught from plain theory plus the real place each one runs, with an AI tutor that drills you until it sticks. | AI tutoring · DSA |
-| [**Fast Connect**](https://elman.group/fast-connect/) · [repo](https://github.com/huseyn0w/Fast-Connect) | Registration-free group video calls. Create a room, share the link, talk in seconds. Full-mesh WebRTC with screen sharing and in-room chat. | React · Vite · Socket.IO · PeerJS · Node 22 |
-| [**Realtime Chat**](https://elman.group/realtime-chat/) | Group chat by room ID and password, no accounts and no database. Host moderation, image attachments validated by magic bytes, messages never stored server-side. | TypeScript · Socket.IO · Node 22 · Docker |
-| [**BerlinArea**](https://elman.group/berlinarea) | Berlin city guide on a vintage treasure-map. 112 curated places with history, search and favourites. Works fully offline. | React Native · Expo · MapLibre |
-| [**Vocabularify**](https://elman.group/vocabularify/) · [repo](https://github.com/huseyn0w/Vocabularify) | Ambient vocabulary learning. A new word drifts by every few seconds while you work, in an always-on-top card or the macOS menu bar. 7 languages, fully offline, desktop and mobile. | Electron · React Native · Expo |
-| [**mYo**](https://elman.group/myo/) | Calendar-memories social app: photos pinned to the days they happened, follow requests for private profiles, tagging and comments. Backend moved off AWS Amplify to a self-hosted GraphQL stack. | React Native · Expo · Apollo · Prisma · MySQL |
-| [**smarthiring.tech**](https://smarthiring.tech) | Marketing site for an interviewer-training service. Animated, themable, responsive. | JavaScript · CSS3 · HTML5 |
-
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/huseyn0w" target="blank"><img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/linkedin.svg" alt="huseyn0w" height="30" width="40" /></a>
-<a href="https://x.com/huseyn0w" target="blank"><img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/twitter.svg" alt="huseyn0w" height="30" width="40" /></a>
-<a href="https://www.youtube.com/@ElmanTechnology" target="blank"><img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/youtube.svg" alt="ElmanTechnology" height="30" width="40" /></a>
-<a href="https://elmantech.substack.com/" target="blank"><img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/substack.svg" alt="elmantech" height="30" width="40" /></a>
-<a href="https://medium.com/@huseyn0w" target="blank"><img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/medium.svg" alt="@huseyn0w" height="30" width="40" /></a>
-<a href="https://dev.to/huseyn0w" target="blank"><img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/dev-dot-to.svg" alt="huseyn0w" height="30" width="40" /></a>
-<a href="https://stackoverflow.com/users/9152717" target="blank"><img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/stackoverflow.svg" alt="9152717" height="30" width="40" /></a>
-<a href="https://codepen.io/huseyn0w" target="blank"><img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/codepen.svg" alt="huseyn0w" height="30" width="40" /></a>
+<p>
+<a href="https://elman.group">
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/story-light-mobile.svg">
+  <source media="(max-width: 600px)" srcset="assets/story-dark-mobile.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/story-light.svg">
+  <img src="assets/story-dark.svg" width="100%" alt="Elman Huseynov, Engineering Leader, Founder and Senior Full Stack Engineer in Berlin. Animated story: born in Baku, Freelance Developer from 2015, Pineparks, moved to Berlin in 2020, Scoutbee, Shopify Balance, Founding Engineer of the AdTech team in Brand Marketing at Zalando. Founder of Elman Group, LearnByPractice, SmartHiring and BerlinArea. Leads cross-functional teams. Builds AI products: Agentic CMS, WordMCPress, Agentic Development Kit. Open to podcasts, technical hiring and interviewer training, AI adoption for business, and Engineering Leadership roles in Berlin and London.">
+</picture>
+</a>
 </p>
 
-<h3 align="left">Languages and tools:</h3>
-<p align="left"> <a href="https://www.typescriptlang.org/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://reactjs.org/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a> <a href="https://nextjs.org/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg" alt="nextjs" width="40" height="40"/> </a> <a href="https://nestjs.com/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-original.svg" alt="nestjs" width="40" height="40"/> </a> <a href="https://nodejs.org" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="nodejs" width="40" height="40"/> </a> <a href="https://reactnative.dev/" target="_blank"> <img src="https://reactnative.dev/img/header_logo.svg" alt="reactnative" width="40" height="40"/> </a> <a href="https://redux.js.org" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redux/redux-original.svg" alt="redux" width="40" height="40"/> </a> <a href="https://vitejs.dev/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg" alt="vite" width="40" height="40"/> </a> <a href="https://tailwindcss.com/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" alt="tailwindcss" width="40" height="40"/> </a> <a href="https://sass-lang.com" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sass/sass-original.svg" alt="sass" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.php.net" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" alt="php" width="40" height="40"/> </a> <a href="https://laravel.com/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/laravel/laravel-plain-wordmark.svg" alt="laravel" width="40" height="40"/> </a> <a href="https://wordpress.org/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/wordpress/wordpress-plain.svg" alt="wordpress" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://www.djangoproject.com/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/django/django-original.svg" alt="django" width="40" height="40"/> </a> <a href="https://go.dev/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original-wordmark.svg" alt="go" width="40" height="40"/> </a> <a href="https://kotlinlang.org/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg" alt="kotlin" width="40" height="40"/> </a> <a href="https://spring.io/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/spring/spring-original.svg" alt="spring" width="40" height="40"/> </a> <a href="https://graphql.org" target="_blank"> <img src="https://www.vectorlogo.zone/logos/graphql/graphql-icon.svg" alt="graphql" width="40" height="40"/> </a> <a href="https://www.postgresql.org" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="postgresql" width="40" height="40"/> </a> <a href="https://www.mysql.com/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://www.mongodb.com/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/> </a> <a href="https://redis.io/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original-wordmark.svg" alt="redis" width="40" height="40"/> </a> <a href="https://www.docker.com/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="docker" width="40" height="40"/> </a> <a href="https://kubernetes.io" target="_blank"> <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="kubernetes" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://aws.amazon.com" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="aws" width="40" height="40"/> </a> <a href="https://playwright.dev/" target="_blank"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/playwright/playwright-original.svg" alt="playwright" width="40" height="40"/> </a> <a href="https://jestjs.io" target="_blank"> <img src="https://www.vectorlogo.zone/logos/jestjsio/jestjsio-icon.svg" alt="jest" width="40" height="40"/> </a> <a href="https://www.cypress.io" target="_blank"> <img src="https://raw.githubusercontent.com/simple-icons/simple-icons/6e46ec1fc23b60c8fd0d2f2ff46db82e16dbd75f/icons/cypress.svg" alt="cypress" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> </p>
+# Elman Huseynov, Engineering Leader in Berlin
+
+I build engineering teams from zero, grow the people in them and stay close to the code. I also build AI products and help companies hire Developers.
+
+I've led and worked in cross-functional teams at 3 companies:
+
+- <img src="assets/logo-zalando.svg" height="18" align="absmiddle" alt=""> **Zalando:** I was the Founding Engineer of the AdTech team in Brand Marketing, and I lead it today. My team: Junior, Mid-Level and Senior Full Stack Engineers, Data Engineers and a Product Manager.
+- <img src="assets/logo-shopify.svg" height="18" align="absmiddle" alt=""> **Shopify:** I built real-time features for Shopify Balance. My team: Senior Full Stack Engineers with a frontend focus, and DevOps.
+- <img src="assets/logo-scoutbee.svg" height="18" align="absmiddle" alt=""> **Scoutbee:** I was a Team Lead at this AI procurement startup. My team: Full Stack Engineers and Machine Learning Specialists.
+
+I'm also the Founder of [Elman Group](https://elman.group) (AI tools and developer products), [LearnByPractice](https://learnbypractice.pro) (an online school for Developers) and [SmartHiring](https://smarthiring.tech) (technical hiring and interviewer training). I also built [BerlinArea](https://elman.group/projects/berlinarea/), a Berlin city guide on the App Store.
+
+[Website](https://helloelman.com) · [3D CV](https://cv.helloelman.com) · [LinkedIn](https://linkedin.com/in/huseyn0w) · [YouTube](https://www.youtube.com/@ElmanTechnology) · [Substack](https://elmantech.substack.com/) · [X](https://x.com/huseyn0w)
+
+## What I can do for you
+
+- **Lead your engineering team.** You get someone who has built a team from zero and still reads the code. I'm open to leadership roles in Berlin and London. [Why talk to me](for/hiring-managers.md).
+- **Improve how you hire Developers.** I set up your interview process, shadow your interviewers and train them, so your team decides on evidence. [How it works](for/founders.md#technical-hiring-and-interviewer-training).
+- **Bring AI into your business.** I put AI agents into your business processes. I build such products myself, so you can check my work first. [What I've built](for/founders.md#ai-adoption-for-your-business).
+- **Speak on your podcast or at your event.** Your audience gets real stories about hiring Engineers and bringing AI into a business. [Invite me](https://helloelman.com/speaking/).
+
+Write to me on [LinkedIn](https://linkedin.com/in/huseyn0w).
+
+## Tech stack I've worked with
+
+- **Frontend:** <img src="assets/stack/typescript.svg" height="18" align="absmiddle" alt="">&nbsp;TypeScript · <img src="assets/stack/javascript.svg" height="18" align="absmiddle" alt="">&nbsp;JavaScript · <img src="assets/stack/react.svg" height="18" align="absmiddle" alt="">&nbsp;React · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/nextjs-dark.svg"><img src="assets/stack/nextjs.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Next.js · <img src="assets/stack/inertiajs.svg" height="18" align="absmiddle" alt="">&nbsp;Inertia · <img src="assets/stack/reactnative.svg" height="18" align="absmiddle" alt="">&nbsp;React Native · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/threejs-dark.svg"><img src="assets/stack/threejs.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;three.js
+- **Backend:** <img src="assets/stack/python.svg" height="18" align="absmiddle" alt="">&nbsp;Python · <img src="assets/stack/php.svg" height="18" align="absmiddle" alt="">&nbsp;PHP · <img src="assets/stack/nodejs.svg" height="18" align="absmiddle" alt="">&nbsp;Node.js · <img src="assets/stack/nestjs.svg" height="18" align="absmiddle" alt="">&nbsp;NestJS · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/django-dark.svg"><img src="assets/stack/django.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Django · <img src="assets/stack/fastapi.svg" height="18" align="absmiddle" alt="">&nbsp;FastAPI · <img src="assets/stack/laravel.svg" height="18" align="absmiddle" alt="">&nbsp;Laravel · <img src="assets/stack/rails.svg" height="18" align="absmiddle" alt="">&nbsp;Ruby on Rails · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/wordpress-dark.svg"><img src="assets/stack/wordpress.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;WordPress
+- **APIs and databases:** <img src="assets/stack/restapi.svg" height="18" align="absmiddle" alt="">&nbsp;REST API · <img src="assets/stack/graphql.svg" height="18" align="absmiddle" alt="">&nbsp;GraphQL · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/grpc-dark.svg"><img src="assets/stack/grpc.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;gRPC · <img src="assets/stack/postgresql.svg" height="18" align="absmiddle" alt="">&nbsp;PostgreSQL · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/mysql-dark.svg"><img src="assets/stack/mysql.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;MySQL · <img src="assets/stack/dynamodb.svg" height="18" align="absmiddle" alt="">&nbsp;DynamoDB · <img src="assets/stack/mongodb.svg" height="18" align="absmiddle" alt="">&nbsp;MongoDB
+- **Caching:** <img src="assets/stack/redis.svg" height="18" align="absmiddle" alt="">&nbsp;Redis · <img src="assets/stack/memcached.svg" height="18" align="absmiddle" alt="">&nbsp;Memcached
+- **Queues:** <img src="assets/stack/rabbitmq.svg" height="18" align="absmiddle" alt="">&nbsp;RabbitMQ · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/apachekafka-dark.svg"><img src="assets/stack/apachekafka.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Apache Kafka · <img src="assets/stack/amazonsqs.svg" height="18" align="absmiddle" alt="">&nbsp;Amazon SQS
+- **Real-time and P2P:** <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/websocket-dark.svg"><img src="assets/stack/websocket.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;WebSocket · <img src="assets/stack/socketio.svg" height="18" align="absmiddle" alt="">&nbsp;Socket.IO · <img src="assets/stack/webrtc.svg" height="18" align="absmiddle" alt="">&nbsp;WebRTC
+- **DevOps:** <img src="assets/stack/docker.svg" height="18" align="absmiddle" alt="">&nbsp;Docker · <img src="assets/stack/kubernetes.svg" height="18" align="absmiddle" alt="">&nbsp;Kubernetes · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/ansible-dark.svg"><img src="assets/stack/ansible.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Ansible · <img src="assets/stack/terraform.svg" height="18" align="absmiddle" alt="">&nbsp;Terraform · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/cypressio-dark.svg"><img src="assets/stack/cypressio.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Cypress · <img src="assets/stack/playwright.svg" height="18" align="absmiddle" alt="">&nbsp;Playwright · <img src="assets/stack/grafana.svg" height="18" align="absmiddle" alt="">&nbsp;Grafana · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/datadog-dark.svg"><img src="assets/stack/datadog.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Datadog · CI/CD
+- **Cloud and data:** <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/amazonwebservices-dark.svg"><img src="assets/stack/amazonwebservices.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;AWS · <img src="assets/stack/googlecloud.svg" height="18" align="absmiddle" alt="">&nbsp;GCP · <img src="assets/stack/googlebigquery.svg" height="18" align="absmiddle" alt="">&nbsp;BigQuery · <img src="assets/stack/databricks.svg" height="18" align="absmiddle" alt="">&nbsp;Databricks · <img src="assets/stack/apacheairflow.svg" height="18" align="absmiddle" alt="">&nbsp;Apache Airflow
+- **AI:** <img src="assets/stack/claudecode.svg" height="18" align="absmiddle" alt="">&nbsp;Claude Code · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/openai-dark.svg"><img src="assets/stack/openai.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;ChatGPT and OpenAI API · <img src="assets/stack/claude.svg" height="18" align="absmiddle" alt="">&nbsp;Claude API · <img src="assets/stack/googlegemini.svg" height="18" align="absmiddle" alt="">&nbsp;Gemini · <img src="assets/stack/n8n.svg" height="18" align="absmiddle" alt="">&nbsp;n8n · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/modelcontextprotocol-dark.svg"><img src="assets/stack/modelcontextprotocol.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;MCP · AI agents · RAG · Evals
+
+## My products and AI projects
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://learnbypractice.pro"><img src="assets/learnbypractice.jpg" width="100%" alt="LearnByPractice"></a>
+<h3><a href="https://learnbypractice.pro">LearnByPractice</a></h3>
+<p>My online school for Developers. Each step is a task with just the theory it needs. CS Foundations and Git are open. Generative AI (build an LLM application and take it to production) and System Design are coming.</p>
+<p><sub>Laravel · Inertia · React</sub></p>
+<p><a href="https://learnbypractice.pro">Open</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://smarthiring.tech"><img src="assets/smarthiring.jpg" width="100%" alt="SmartHiring"></a>
+<h3><a href="https://smarthiring.tech">SmartHiring</a></h3>
+<p>Interviewer training, hiring audits and calibration for engineering teams. Based on 100+ interviews I ran at Zalando, Shopify and startups.</p>
+<p><sub>Technical hiring · Calibration</sub></p>
+<p><a href="https://smarthiring.tech">Open</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://playwizardchess.com"><img src="assets/wizardchess.jpg" width="100%" alt="Wizard Chess"></a>
+<h3><a href="https://playwizardchess.com">Wizard Chess</a></h3>
+<p>Chess in a 3D stone hall. Pieces walk, strike and break into stone. Free in the browser, against Stockfish or online.</p>
+<p><sub>Laravel · React · three.js</sub></p>
+<p><a href="https://playwizardchess.com">Open</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://elman.group/projects/wordmcpress/"><img src="assets/wordmcpress.jpg" width="100%" alt="WordMCPress"></a>
+<h3><a href="https://elman.group/projects/wordmcpress/">WordMCPress</a></h3>
+<p>WordPress plugin that lets AI agents run a site: posts, WooCommerce, SEO, images. Every action follows WordPress permissions. Coming soon.</p>
+<p><sub>PHP · WordPress · MCP</sub></p>
+<p><a href="https://elman.group/projects/wordmcpress/">Open</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://elman.group/projects/agenticcms/"><img src="assets/agenticcms.jpg" width="100%" alt="Agentic CMS"></a>
+<h3><a href="https://elman.group/projects/agenticcms/">Agentic CMS</a></h3>
+<p>Open-source, AI-first CMS with its own MCP server. You run the site from Claude Desktop, ChatGPT or any MCP client. Ready in TypeScript, Laravel, Django and Go.</p>
+<p><sub>MCP · Next.js · NestJS · Django · Laravel · Go</sub></p>
+<p><a href="https://elman.group/projects/agenticcms/">Open</a> · <a href="https://github.com/huseyn0w/agentic-cms">Source</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://elman.group/projects/agenticdevelopmentkit/"><img src="assets/adk.jpg" width="100%" alt="Agentic Development Kit"></a>
+<h3><a href="https://elman.group/projects/agenticdevelopmentkit/">Agentic Development Kit</a></h3>
+<p>Open-source engineering practices for Claude Code, Codex, Copilot, Cursor and Antigravity. Loaded only when a task needs it.</p>
+<p><sub>Skills · Hooks · Bash · Node</sub></p>
+<p><a href="https://elman.group/projects/agenticdevelopmentkit/">Open</a> · <a href="https://github.com/huseyn0w/agentic-development-kit">Source</a></p>
+</td>
+</tr>
+</table>
+
+## Podcasts I've been on
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://www.youtube.com/watch?v=JCAs8HFpbR0"><img src="assets/podcast-berlin-elsewhere.jpg" width="100%" alt="How to actually get hired in Germany"></a>
+<h3><a href="https://www.youtube.com/watch?v=JCAs8HFpbR0">How to actually get hired in Germany</a></h3>
+<p>Berlin &amp; Elsewhere Podcast</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://www.youtube.com/watch?v=fYqzE2x6tjk"><img src="assets/podcast-peritus.jpg" width="100%" alt="How to fix the broken recruitment process"></a>
+<h3><a href="https://www.youtube.com/watch?v=fYqzE2x6tjk">How to fix the broken recruitment process</a></h3>
+<p>Tea Time Talent Acquisition, by Peritus Partners</p>
+</td>
+</tr>
+</table>
+
+## More projects
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://elman.group/projects/berlinarea/"><img src="assets/berlinarea.jpg" width="100%" alt="BerlinArea"></a>
+<h3><a href="https://elman.group/projects/berlinarea/">BerlinArea</a></h3>
+<p>Berlin city guide on a vintage treasure map. 127 places with history, search and favourites. Works offline. Live on the App Store.</p>
+<p><sub>React Native · Expo · MapLibre</sub></p>
+<p><a href="https://elman.group/projects/berlinarea/">Open</a> · <a href="https://apps.apple.com/de/app/berlinarea/id6800939760">App Store</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://elman.group/projects/vocabularify/"><img src="assets/vocabularify.jpg" width="100%" alt="Vocabularify"></a>
+<h3><a href="https://elman.group/projects/vocabularify/">Vocabularify</a></h3>
+<p>A new word drifts by every few seconds while you work. 7 languages, desktop and mobile, offline.</p>
+<p><sub>Electron · React Native · Expo</sub></p>
+<p><a href="https://elman.group/projects/vocabularify/">Open</a></p>
+</td>
+</tr>
+</table>
+
+Also: [Standout CV](https://cv.helloelman.com), a 3D flight from Baku to Berlin · [Fast Connect](https://elman.group/projects/fastconnect/), video calls without sign-up · [Realtime Chat](https://elman.group/projects/realtimechat/), group chat with no accounts and no database
+
+## Questions people ask
+
+### Who is Elman Huseynov?
+
+Elman Huseynov is an Engineering Leader, Founder and Senior Full Stack Engineer in Berlin, Germany. He leads an AdTech team in Brand Marketing at Zalando and founded Elman Group, LearnByPractice and SmartHiring. He was born in Baku, Azerbaijan, and has built software since 2015.
+
+### Why work with him?
+
+He built an engineering team at Zalando from zero and leads it today. He has worked with Full Stack, Data, Machine Learning and DevOps Engineers, so he can connect people with different skills. He has run 100+ technical interviews, and he builds open-source AI products himself.
+
+### What does he help companies with?
+
+Two things. The first is technical hiring: the interview process, shadowing live interviews and interviewer training, through [SmartHiring](https://smarthiring.tech). The second is AI adoption: bringing AI agents into business processes, through [Elman Group](https://elman.group).
+
+### Which AI products has he built?
+
+[Agentic CMS](https://elman.group/projects/agenticcms/), an open-source CMS that AI assistants run over MCP. [Agentic Development Kit](https://elman.group/projects/agenticdevelopmentkit/), open-source engineering practices for AI coding agents. [WordMCPress](https://elman.group/projects/wordmcpress/), a WordPress plugin for AI agents, coming soon. He's also preparing a Generative AI course on [LearnByPractice](https://learnbypractice.pro).
+
+### Where has he worked?
+
+Zalando (since 2023), Shopify (2022 to 2023), Scoutbee (2020 to 2022) and Pineparks (2018 to 2020). At Zalando, Shopify and Scoutbee he worked in cross-functional teams. He also freelanced in Azerbaijan from 2015 to 2020.
+
+### Is he open to new roles?
+
+Yes. He's open to Engineering Leadership roles in Berlin and London. The best way to reach him is [LinkedIn](https://linkedin.com/in/huseyn0w).
+
+<sub>Also on [Medium](https://medium.com/@huseyn0w) · [DEV](https://dev.to/huseyn0w) · [Stack Overflow](https://stackoverflow.com/users/9152717) · [CodePen](https://codepen.io/huseyn0w)</sub>
