@@ -205,10 +205,20 @@ def berlin():
           '<rect x="-164" y="214" width="328" height="10" rx="5" fill="url(#kn-stone)"/>')
     return s
 
+def towers_of_baku():
+    # Flame Towers, outlines traced from baku.jpg; feet at y=0
+    back = "M388-388C340-380 305-350 293-300C275-220 260-130 258-60V0H400L398-280Z"
+    s = f'<path d="{back}" fill="url(#kn-gold)"/><path d="{back}" fill="#0d2a44" opacity=".45"/>'
+    s += "".join(f'<path d="{d}" fill="url(#kn-gold)"/>' for d in ("M33-497C75-480 130-440 143-380C155-290 175-180 215 0H8C-2-90-3-200 10-290C20-340 30-400 33-497Z",
+         "M540-459C480-435 440-400 425-340C400-240 375-130 370 0H572C575-130 573-250 553-350Z"))
+    s += '<path d="M33-497C75-480 130-440 143-380C155-290 175-180 215 0H190C150-180 135-290 122-378C110-430 75-470 33-497Z" fill="#0d2a44" opacity=".4"/>'
+    s += '<path d="M23-372H143M430-352H553" stroke="#0d2a44" stroke-width="8" opacity=".55"/>'
+    return s+'<rect x="-24" y="-12" width="620" height="28" rx="14" fill="url(#kn-stone)"/>'
+
 PLANE = "M30 0C30-3 25-4.5 19-4.5H8L-5-25H-11L-4-4.5H-16L-21-11H-25L-22 0L-25 11H-21L-16 4.5H-4L-11 25H-5L8 4.5H19C25 4.5 30 3 30 0Z"
 def flight(sheet, k, mobile):
-    """The move on one picture: a plane draws the arc from Baku to the Brandenburg Gate."""
-    (ax, ay), (cx, cy), (bx, by) = (-160, 222), (-105, -60), (40, 96)
+    """The move on one picture: a plane draws the arc from the Flame Towers to the Brandenburg Gate."""
+    (ax, ay), (cx, cy), (bx, by) = (-122, 84), (-70, -72), (40, 96)
     at = lambda u: ((1-u)**2*ax+2*u*(1-u)*cx+u*u*bx, (1-u)**2*ay+2*u*(1-u)*cy+u*u*by)
     n, dots = 200, [at(i/200) for i in range(201)]
     run = [0]
@@ -229,8 +239,8 @@ def flight(sheet, k, mobile):
     s = glow(0, 150, 280, 180, "#4a9be0", .7)
     s += f'<path d="{arc}" fill="none" stroke="{P["dots"]}" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9"/>'
     s += f'<path d="{arc}" fill="none" stroke="{P["trail"]}" stroke-width="3" stroke-linecap="butt" stroke-dasharray="{full:.1f} {full+20:.1f}" {sheet.anim(k, trail)}/>'
-    s += f'<g transform="translate(93 82) scale(.68)">{berlin()}{floor(230, 200, 12)}</g><circle cx="{ax}" cy="{ay}" r="6" fill="{P["plane"]}"/>'
-    s += city(-144, "az", "Baku")+city(93, "de", "Berlin")
+    s += f'<g transform="translate(93 82) scale(.68)">{berlin()}{floor(230, 200, 12)}</g><g transform="translate(-196 230.5) scale(.25)">{towers_of_baku()}</g><g transform="translate(-125 238)">{floor(0, 92, 8)}</g><circle cx="{ax}" cy="{ay}" r="6" fill="{P["plane"]}"/>'
+    s += city(-117, "az", "Baku")+city(93, "de", "Berlin")
     s += f'<g {sheet.anim(k, fly)}><path d="{PLANE}" fill="{P["plane"]}"/></g>'
     return s, 424, 280
 def icon(shape):
