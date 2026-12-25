@@ -12,15 +12,17 @@ STACK = [(round(len(l)*.35+3.2, 1), "My Working Stack", [name], l, None, None, "
     ("Backend", [("python", "Python"), ("php", "PHP"), ("nodejs", "Node.js"), ("nestjs", "NestJS"), ("django", "Django"),
                  ("fastapi", "FastAPI"), ("laravel", "Laravel"), ("rails", "Ruby on Rails"), ("wordpress", "WordPress")]),
     ("APIs and databases", [("restapi", "REST API"), ("graphql", "GraphQL"), ("grpc", "gRPC"), ("postgresql", "PostgreSQL"), ("mysql", "MySQL"), ("dynamodb", "DynamoDB"),
-                            ("mongodb", "MongoDB")]),
+                            ("mongodb", "MongoDB"), ("elasticsearch", "Elasticsearch")]),
     ("Caching", [("redis", "Redis"), ("memcached", "Memcached")]),
     ("Queues", [("rabbitmq", "RabbitMQ"), ("apachekafka", "Apache Kafka"), ("amazonsqs", "Amazon SQS")]),
     ("Real-time and P2P", [("websocket", "WebSocket"), ("socketio", "Socket.IO"), ("webrtc", "WebRTC")]),
     ("DevOps", [("docker", "Docker"), ("kubernetes", "Kubernetes"), ("ansible", "Ansible"), ("terraform", "Terraform"), ("cypressio", "Cypress"),
                 ("playwright", "Playwright"), ("grafana", "Grafana"), ("datadog", "Datadog"), ("splunk", "Splunk")]),
     ("Cloud and data", [("amazonwebservices", "AWS"), ("googlecloud", "GCP"), ("googlebigquery", "BigQuery"), ("databricks", "Databricks"),
-                        ("apacheairflow", "Apache Airflow")]),
-    ("AI", [("claudecode", "Claude Code"), ("openai", "ChatGPT"), ("claude", "Claude API"), ("googlegemini", "Gemini"), ("n8n", "n8n"), ("modelcontextprotocol", "MCP")])]]
+                        ("apacheairflow", "Apache Airflow"), ("onpremise", "On-premise servers")]),
+    ("AI", [("claudecode", "Claude Code"), ("openai", "ChatGPT"), ("claude", "Claude API"), ("googlegemini", "Gemini"), ("modelcontextprotocol", "MCP"),
+            ("rag", "RAG"), ("harness", "Agent harness")]),
+    ("Low-code, no-code", [("n8n", "n8n"), ("make", "Make")])]]
 SCENES = [                  # seconds, small label, headline lines, text lines, flag, logo (tools/logos), star shape
     # "hello" and "chapter" are title screens: centred text with the stars around it
     (2.8, "", ["Hello,", "dear guest"], [], None, None, "hello"),

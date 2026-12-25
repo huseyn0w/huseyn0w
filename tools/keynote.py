@@ -1,27 +1,32 @@
-"""Builds version 2 of the story header, in keynote style: assets/keynote.svg, assets/keynote-mobile.svg (black) and assets/keynote-light.svg (white)
-Run: python3 -B tools/keynote.py   (the text is SCENES in story.py, so both versions change together)
+"""Builds the short story header, in keynote style: assets/keynote.svg, assets/keynote-mobile.svg (black) and assets/keynote-light.svg (white),
+and the picture of the tech stack by area for the page: assets/stack-dark.svg, stack-light.svg and the same two with -mobile.
+Run: python3 -B tools/keynote.py   (the text is SCENES below; the technologies are STACK in story.py)
 A paused still: python3 -B tools/keynote.py <seconds> <out_dir>
-Images are resized with sips (macOS). Visuals are keyed by shape name (s[6]) in VISUALS below."""
+Images are resized with sips (macOS)."""
 import base64, functools, math, os, subprocess, sys, tempfile
 from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from story import CENTRED, SCENES, STACK_DIR, flag, logo
+from story import STACK, STACK_DIR, flag, logo
 
 ASSETS = os.path.join(HERE, "..", "assets")
 TYPE = .07                      # section titles are typed: seconds per letter
 EASE = "cubic-bezier(.16,1,.3,1)"
 FONT = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif"
 
-def duration(s):
-    seconds, text, shape = s[0], s[3], s[6]
-    if shape == "chapter": return round(max(seconds, sum(map(len, s[2]))*TYPE+2.6), 2)      # typing, then time to read
-    if shape in CENTRED: return seconds
-    if shape == "stack": return seconds
-    if shape == "berlin": return 7.0                        # the plane needs 3 of them
-    return max(seconds, 5.5 if len(text) >= 3 else 4.8)     # long enough to read
-DURATIONS = [duration(s) for s in SCENES]
+SCENES = [      # seconds, small label, headline lines, text lines, flag, light behind it, shape
+    (2.6, "", ["Hello,", "dear guest"], ["Welcome to my GitHub profile."], None, "career", "hello"),
+    (4.0, "I'm", ["Elman", "Huseynov"], ["Engineering Leader, Founder", "and Senior Full Stack Engineer in Berlin."], None, "career", "portrait"),
+    (6.4, "My journey", ["From Baku", "to Berlin"], ["I was born in Baku and started", "my career there in 2015.", "In 2020 I moved to Berlin."], None, "berlin", "flight"),
+    (4.6, "10 years of development", ["Companies I worked for"], [("pineparks", "Pineparks"), ("scoutbee", "Scoutbee"), ("shopify", "Shopify"), ("zalando", "Zalando")], None, "career", "companies"),
+    (8.0, "", ["My Working Stack"], [item for s in STACK for item in s[3]], None, "stack", "stack"),
+    (4.4, "On camera and on air", ["YouTube", "and podcasts"], ["I talk about tech, careers", "and hiring."], None, "camera", "air"),
+    (5.0, "Founder of Elman Group", ["My own projects"], [("learnbypractice", "LearnByPractice"), ("smarthiring", "SmartHiring"), ("wizardchess", "Wizard Chess"),
+        ("wordmcpress", "WordMCPress"), ("agenticcms", "Agentic CMS"), ("adk", "Agentic Dev Kit"), ("berlinarea", "BerlinArea"), ("vocabularify", "Vocabularify")], None, "founder", "products"),
+    (5.0, "", ["Let's talk"], [("linkedin", "linkedin.com/in/huseyn0w"), ("globe", "helloelman.com")], None, "open", "contact"),
+]
+DURATIONS = [s[0] for s in SCENES]
 STARTS = [round(sum(DURATIONS[:i]), 2) for i in range(len(SCENES))]
 TOTAL = round(sum(DURATIONS), 2)
 
@@ -38,15 +43,7 @@ LIGHT = {"bg": "#fff", "head": "#1d1d1f", "body": "#6e6e73", "label": "#6e6e73",
 P = dict(DARK)
 
 # the soft light behind a scene; every text is one plain colour
-MOODS = {"career": "#7c8cae", "stack": "#5e5ce6", "founder": "#ff6a3d", "ai": "#bf5af2", "camera": "#ff3b30", "open": "#14b8c6",
-         "baku": "#4a9be0", "berlin": "#4a9be0"}
-CHAPTER_MOOD = {"Let me tell you about my journey": "career", "My Working Stack": "stack", "My own projects": "founder",
-                "Products that AI can run": "ai", "I love to join podcasts": "camera", "What I'm open to": "open"}
-BRAND = {"pineparks": "#469d74", "scoutbee": "#7a6cf0", "shopify": "#6fae47", "zalando": "#ff6900", "elman-group": "#9a9aa8", "youtube": "#ff1f1f"}
-MOOD = []
-for s in SCENES:
-    m = CHAPTER_MOOD.get(" ".join(s[2]), MOOD[-1] if MOOD else "career")
-    MOOD.append(m)
+MOODS = {"career": "#7c8cae", "stack": "#5e5ce6", "founder": "#ff6a3d", "camera": "#ff3b30", "open": "#14b8c6", "berlin": "#4a9be0"}
 
 # ---------- text widths (Helvetica Bold, a little wider than SF Pro, so nothing overflows) ----------
 _W = {278: " ,./Iijl", 333: "!()-:;[]ft", 389: "*r", 474: '"', 500: "z", 556: "#$0123456789Jacekxsvy_", 584: "+<=>", 611: "?FLTZbdghnopqu",
@@ -91,11 +88,10 @@ class Sheet:
 
 def pose(o, y=0, s=1, x=0): return f"opacity:{o};transform:translate({x:.1f}px,{y:.1f}px) scale({s:.4f})"
 
-def rise(sheet, k, at, inner, origin, dy=46, length=.8, push=None):
-    """Fade in from below; `push` keeps a slow zoom going until the scene ends."""
+def rise(sheet, k, at, inner, origin, dy=46, length=.8):
+    """Fade in from below."""
     pts = [(0, pose(0, dy, .94))] if at > 0 else []
     pts += [(at, pose(0, dy, .94), EASE), (at+length, pose(1), "linear")]
-    if push: pts.append((push, pose(1, 0, 1.04)))
     return f'<g {sheet.anim(k, pts, origin)}>{inner}</g>'
 
 # ---------- shared paint ----------
@@ -119,66 +115,15 @@ def device(sheet, k, body, top, bottom, w):
     return (f'<g mask="url(#kn-rm{k})" opacity=".28"><use href="#{ident}" transform="translate(0 {2*bottom+1}) scale(1 -1)"/></g>'
             f'{floor(bottom+3, w*.56, 12)}<g id="{ident}">{body}</g>')
 
-def laptop(sheet, k, screen):
-    sheet.defs.append(f'<clipPath id="kn-sc{k}"><rect x="-200" y="9" width="400" height="210" rx="5"/></clipPath>')
-    body = ('<rect x="-209" y="0" width="418" height="228" rx="15" fill="#0b0b0d" stroke="url(#kn-edge)" stroke-width="1.6"/>'
-            f'<g clip-path="url(#kn-sc{k})">{screen}</g><circle cx="0" cy="4.6" r="1.6" fill="#2c2c30"/>'
-            '<path d="M-230 228H230V232Q230 240 214 241H-214Q-230 240 -230 232Z" fill="url(#kn-metal)"/>'
-            '<rect x="-230" y="228" width="460" height="1.4" fill="#d1d1d6" opacity=".55"/><path d="M-38 228H38Q36 234 30 234H-30Q-36 234 -38 228Z" fill="#161618"/>')
-    return device(sheet, k, body, 0, 241, 460), 460, 241
-
-def shot(name):
-    def make(sheet, k, mobile):
-        return laptop(sheet, k, f'<image x="-200" y="9" width="400" height="210" preserveAspectRatio="xMidYMid slice" href="{jpeg(f"../assets/{name}.jpg", 800)}"/>')
-    return make
-
-def editor(sheet, k, mobile):
-    ink = {"p": "#ff7ab2", "b": "#6bb8ff", "g": "#8fe388", "y": "#ffd479", "v": "#c49bff", "w": "#d6d6dd", "d": "#55555f"}
-    code = [(0, "p44 b72 w30"), (1, "v38 w64 y52"), (1, "p30 b48 w20 g84"), (2, "b56 w36"), (2, "y70 w24 v46"), (3, "g110 w18"), (2, "p26"),
-            (1, "d150"), (1, "p40 b64 v30 w42"), (2, "w50 g76 y28"), (1, "p26"), (0, "v34 b58")]
-    s = '<rect x="-200" y="9" width="400" height="210" fill="#141419"/><rect x="-200" y="9" width="400" height="22" fill="#1f1f26"/>'
-    s += "".join(f'<circle cx="{-188+i*12}" cy="20" r="3.6" fill="{c}"/>' for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")))
-    s += '<rect x="-142" y="14" width="78" height="17" rx="5" fill="#141419"/><rect x="-132" y="20" width="46" height="5" rx="2.5" fill="#6bb8ff"/>'
-    s += "".join(f'<rect x="{-188+(i%3 > 0)*10}" y="{42+i*17}" width="{(52, 40, 46, 34)[i%4]}" height="6" rx="3" fill="#4a4a55"/>' for i in range(10))
-    for i, (indent, words) in enumerate(code):
-        x, y = -92+indent*20, 41+i*14.6
-        s += f'<rect x="-116" y="{y+1}" width="9" height="4" rx="2" fill="#3c3c46"/>'
-        for word in words.split():
-            w = int(word[1:]); s += f'<rect x="{x}" y="{y:.1f}" width="{w}" height="6.6" rx="3.3" fill="{ink[word[0]]}"/>'; x += w+9
-    return laptop(sheet, k, s+'<rect x="33" y="185.4" width="2.4" height="12" fill="#fff"/>')
-
-def phone(sheet, k, mobile):
-    sheet.defs.append(f'<clipPath id="kn-sc{k}"><rect x="-98" y="8" width="196" height="425" rx="28"/></clipPath>')
-    screen = jpeg("../assets/berlinarea.jpg", 0, 85, (797, 100, 196, 425))     # the third phone in the picture, screen only
-    s = ('<rect x="-108" y="92" width="4" height="30" rx="2" fill="#6e6e73"/><rect x="-108" y="132" width="4" height="52" rx="2" fill="#6e6e73"/>'
-         '<rect x="104" y="122" width="4" height="70" rx="2" fill="#6e6e73"/>'
-         '<rect x="-105" y="1" width="210" height="439" rx="36" fill="#050506" stroke="url(#kn-edge)" stroke-width="2.4"/>'
-         f'<image clip-path="url(#kn-sc{k})" x="-98" y="8" width="196" height="425" preserveAspectRatio="xMidYMid slice" href="{screen}"/>')
-    return s, 216, 440
-
-STAR = "M16 4.5C17.2 12.6 19.4 14.8 27.5 16C19.4 17.2 17.2 19.4 16 27.5C14.8 19.4 12.6 17.2 4.5 16C12.6 14.8 14.8 12.6 16 4.5Z"
-def tile(name):
-    def make(sheet, k, mobile):
-        # the Elman Group logo is a white star on a black tile, so here its star is black on white
-        mark = f'<path transform="translate(-85 0) scale(5.3125)" d="{STAR}" fill="#0a0a0a"/>' if name == "elman-group" else logo(name, -53, 32, 106)
-        body = f'<rect x="-85" y="0" width="170" height="170" rx="40" fill="#fff"{P["tile"]}/>'+mark
-        under = glow(0, 85, 230, 150, BRAND[name], .9)
-        return under+device(sheet, k, body, 0, 172, 250), 250, 210
-    return make
-
-def youtube(sheet, k, mobile):
-    mark = logo("youtube", -130, -46, 260)
-    return glow(0, 84, 270, 160, BRAND["youtube"])+device(sheet, k, mark, 0, 171, 270), 270, 208
-
-def podcasts(sheet, k, mobile):
-    places = ((-36, 92, -6), (34, 244, 5)) if mobile else ((-135, 116, -6), (135, 112, 5))
-    s = ""
-    for i, (name, (x, y, turn)) in enumerate(zip(("podcast-berlin-elsewhere", "podcast-peritus"), places)):
-        sheet.defs.append(f'<clipPath id="kn-pc{k}-{i}"><rect x="-160" y="-90" width="320" height="180" rx="18"/></clipPath>')
-        s += (f'<g transform="translate({x} {y}) rotate({turn})"><rect x="-166" y="-90" width="332" height="194" rx="24" fill="#000" opacity="{P["shade"]}"/>'
-              f'<image clip-path="url(#kn-pc{k}-{i})" x="-160" y="-90" width="320" height="180" preserveAspectRatio="xMidYMid slice" href="{jpeg(f"../assets/{name}.jpg", 640)}"/>'
-              '<rect x="-160" y="-90" width="320" height="180" rx="18" fill="none" stroke="url(#kn-edge)" stroke-width="1.6"/></g>')
-    return s, (424 if mobile else 604), (346 if mobile else 224)
+def on_air(sheet, k, mobile):
+    """The YouTube mark over the covers of 2 podcasts."""
+    s = glow(0, 60, 250, 140, "#ff1f1f", .9)+logo("youtube", -75, -34, 150)
+    for i, (name, x, y, turn) in enumerate((("podcast-berlin-elsewhere", -86, 196, -5), ("podcast-peritus", 86, 268, 4))):
+        sheet.defs.append(f'<clipPath id="kn-pc{i}"><rect x="-120" y="-67" width="240" height="134" rx="14"/></clipPath>')
+        s += (f'<g transform="translate({x} {y}) rotate({turn})"><rect x="-124" y="-66" width="248" height="144" rx="18" fill="#000" opacity="{P["shade"]}"/>'
+              f'<image clip-path="url(#kn-pc{i})" x="-120" y="-67" width="240" height="135" preserveAspectRatio="xMidYMid slice" href="{jpeg(f"../assets/{name}.jpg", 600)}"/>'
+              '<rect x="-120" y="-67" width="240" height="134" rx="14" fill="none" stroke="url(#kn-edge)" stroke-width="1.6"/></g>')
+    return s, 424, 350
 
 def framed(ident, href, w, h):
     """A plain photo with rounded corners, nothing drawn over it."""
@@ -188,10 +133,6 @@ def framed(ident, href, w, h):
 def portrait(sheet, k, mobile):
     raw = open(os.path.join(HERE, "photo.jpg"), "rb").read()            # the original file, not even recompressed
     return framed("kn-me", "data:image/jpeg;base64,"+base64.b64encode(raw).decode(), 340, 340)
-
-def baku(sheet, k, mobile):
-    # Flame Towers from the boulevard, Rufatazizzade, CC BY-SA 4.0, commons.wikimedia.org/wiki/File:Baku_Boulevard_2024.jpg
-    return framed("kn-baku", jpeg("baku.jpg", 1100, 82, (870, 260, 2300, 1946)), 390, 330)
 
 def berlin():
     # TV tower
@@ -243,63 +184,9 @@ def flight(sheet, k, mobile):
     s += city(-117, "az", "Baku")+city(93, "de", "Berlin")
     s += f'<g {sheet.anim(k, fly)}><path d="{PLANE}" fill="{P["plane"]}"/></g>'
     return s, 424, 280
-def icon(shape):
-    """A solid gradient icon in a 170 x 170 box: the shape, then the same shape again with a soft light from above."""
-    def make(sheet, k, mobile):
-        parts = shape("url(#kn-ic)")+f'<g opacity=".9">{shape("url(#kn-hi)")}</g>'
-        return glow(0, 85, 250, 160, "#14b8c6", .8)+device(sheet, k, parts, 0, 172, 220), 220, 206
-    return make
-def headphones(f):
-    cups = "".join(f'<rect x="{x}" y="88" width="44" height="80" rx="20" fill="{f}"/>' for x in (-82, 38))
-    return f'<path d="M-72 108V80A72 74 0 0 1 72 80V108H50V80A50 52 0 0 0 -50 80V108Z" fill="{f}"/>{cups}' \
-           '<rect x="-44" y="98" width="12" height="60" rx="6" fill="#0b5563"/><rect x="32" y="98" width="12" height="60" rx="6" fill="#123f8f"/>'
-def search(f):
-    return (f'<rect x="-16" y="0" width="32" height="78" rx="16" transform="translate(28 100) rotate(-45)" fill="{f}"/>'
-            f'<circle cx="-16" cy="68" r="55" fill="{f}" opacity=".22"/>'
-            f'<path fill-rule="evenodd" fill="{f}" d="M-84 68a68 68 0 1 0 136 0a68 68 0 1 0 -136 0ZM-61 68a45 45 0 1 1 90 0a45 45 0 1 1 -90 0Z"/>'
-            '<path d="M-48 58A34 34 0 0 1 -22 36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".55"/>')
-def chip(f):
-    pins = "".join(f'<rect x="{a-6}" y="{y}" width="12" height="30" rx="6" fill="{f}"/>' for a in (-36, -12, 12, 36) for y in (0, 140))
-    pins += "".join(f'<rect x="{x}" y="{a-6}" width="30" height="12" rx="6" fill="{f}"/>' for a in (49, 73, 97, 121) for x in (-85, 55))
-    return (pins+f'<rect x="-63" y="22" width="126" height="126" rx="26" fill="{f}"/><rect x="-42" y="43" width="84" height="84" rx="16" fill="#06121f" opacity=".8"/>'
-            f'<path d="M0 56C4 76 9 81 29 85C9 89 4 94 0 114C-4 94 -9 89 -29 85C-9 81 -4 76 0 56Z" fill="{f}"/>')
-def towers(f):
-    return (f'<path d="M-72 46L-48 2L-24 46Z" fill="{f}"/><rect x="-75" y="44" width="54" height="46" rx="5" fill="{f}"/><rect x="-69" y="88" width="42" height="76" fill="{f}"/>'
-            '<circle cx="-48" cy="67" r="15" fill="#06121f"/><path d="M-48 58V67L-41 71" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>'
-            '<g fill="#06121f" opacity=".55"><rect x="-61" y="100" width="6" height="56" rx="3"/><rect x="-51" y="100" width="6" height="56" rx="3"/><rect x="-41" y="100" width="6" height="56" rx="3"/></g>'
-            f'<path d="M36 164L42 70H54L60 164Z" fill="{f}"/><rect x="46" y="0" width="4" height="36" rx="2" fill="{f}"/><rect x="43" y="26" width="10" height="26" rx="3" fill="{f}"/>'
-            f'<circle cx="48" cy="64" r="25" fill="{f}"/><rect x="24" y="61" width="48" height="6" fill="#06121f" opacity=".7"/>'
-            f'<rect x="-85" y="162" width="170" height="10" rx="5" fill="{f}"/>')
 
-VISUALS = {"portrait": portrait, "baku": baku, "laptop": editor, "warehouse": tile("pineparks"), "berlin": flight, "hive": tile("scoutbee"),
-           "bag": tile("shopify"), "shirt": tile("zalando"), "spark": tile("elman-group"), "book": shot("learnbypractice"), "interview": shot("smarthiring"),
-           "citymap": phone, "window": shot("agenticcms"), "plug": shot("wordmcpress"), "blocks": shot("adk"), "screen": youtube, "mic": podcasts,
-           "headphones": icon(headphones), "search": icon(search), "chip": icon(chip), "towers": icon(towers)}
-# How big a visual may get (desktop, mobile), and whether the bottom edge may crop it like a hero shot
-SIZE = {"portrait": (1.0, 1.08, False), "citymap": (1.0, 1.12, True), "screen": (1.0, 1.3, False), "mic": (1.0, 1.0, False), "baku": (1.0, 1.08, False),
-        "berlin": (1.0, 1.0, False), "warehouse": (1.0, 1.4, False), "hive": (1.0, 1.4, False), "bag": (1.0, 1.4, False), "shirt": (1.0, 1.4, False),
-        "spark": (1.0, 1.4, False), "headphones": (1.0, 1.4, False), "search": (1.0, 1.4, False), "chip": (1.0, 1.4, False), "towers": (1.0, 1.4, False)}
-
-# ---------- the cards of a stack slide: one size on every slide, centred rows ----------
-ROWS = {2: [2], 3: [3], 4: [2, 2], 5: [3, 2], 6: [3, 3], 7: [3, 2, 2], 8: [3, 3, 2], 9: [3, 3, 3]}
-def stack_grid(sheet, k, mobile, items, at):
-    """The cards, right of the headline (below it on a phone); they glide in from the left one after another."""
-    w, h, gap, cx, y0, room = (118, 136, 12, 210, 148, 444) if mobile else (138, 130, 12, 599, 0, 476)
-    rows = ROWS[len(items)]
-    gw, gh = w*max(rows)+gap*(max(rows)-1), h*len(rows)+gap*(len(rows)-1)
-    y0 += (room-gh)/2
-    cells = [(cx-(w*c+gap*(c-1))/2+i*(w+gap), y0+r*(h+gap)) for r, c in enumerate(rows) for i in range(c)]
-    size, s = 50 if mobile else 54, ""
-    for j, ((file, name), (x, y)) in enumerate(zip(items, cells)):
-        if P["logo"] and os.path.exists(os.path.join(HERE, STACK_DIR, file+P["logo"]+".svg")): file += P["logo"]
-        cx, cy = x+w/2, y+h/2
-        fs = fit([name], 15 if mobile else 16, w-14, spacing=-.01)
-        inner = (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="20" fill="{P["card"]}" stroke="{P["line"]}"/>'
-                 f'{logo(file, round(cx-size/2, 1), round(cy-(size+28)/2, 1), size, STACK_DIR)}'
-                 f'<text x="{cx:.1f}" y="{cy+(size+28)/2-4:.1f}" font-size="{fs}" text-anchor="middle" fill="{P["name"]}" letter-spacing="-.01em">{escape(name)}</text>')
-        s += slide(sheet, k, at+j*.05, inner, (cx, cy))
-    mid = 210 if mobile else 599, y0+gh/2
-    return slide(sheet, k, at, glow(*mid, gw*.66, gh*.75, "#5e5ce6", .75), mid)+s
+# how big a picture may get beside the text (desktop, mobile)
+VISUALS = {"portrait": (portrait, 1.0, 1.08), "flight": (flight, 1.45, 1.0), "air": (on_air, 1.1, 1.0)}
 
 # ---------- one scene ----------
 def text(x, y, value, size, fill, weight, spacing, extra=""):
@@ -308,72 +195,131 @@ def text(x, y, value, size, fill, weight, spacing, extra=""):
 
 FLAG = '<rect x=".6" y=".6" width="40.8" height="26.8" rx="6" fill="none" stroke="#a1a1a6" stroke-width=".9"/>'   # keeps a black band visible on black
 
-def slide(sheet, k, at, inner, origin, dx=-90, length=.95, push=None):
-    """Glide in from the left; `push` keeps a slow zoom going until the scene ends."""
+def slide(sheet, k, at, inner, origin, dx=-90, length=.95):
+    """Glide in from the left, then stand still."""
     pts = [(0, pose(0, 0, 1, dx))] if at > 0 else []
     pts += [(at, pose(0, 0, 1, dx), EASE), (at+length, pose(1), "linear")]
-    if push: pts.append((push, pose(1, 0, 1.03)))
     return f'<g {sheet.anim(k, pts, origin)}>{inner}</g>'
 
-def badge(file, x, y, w):
-    data = base64.b64encode(open(os.path.join(HERE, "../assets", file), "rb").read()).decode()
-    return f'<image x="{x}" y="{y:.1f}" width="{w}" height="40" href="data:image/svg+xml;base64,{data}"/>'
-
-# stack headlines that need 2 lines beside the cards
-STACK_HEADS = {"APIs and databases": ["APIs and", "databases"], "Real-time and P2P": ["Real-time", "and P2P"], "Cloud and data": ["Cloud", "and data"]}
-TITLES = {"Pineparks": "Full Stack Engineer", "Scoutbee": "Team Lead, Full Stack Engineer",
-          "Shopify": "Senior Full Stack Engineer", "Zalando": "Engineering Team Lead"}      # my title, right under the company name
-
-def side(sheet, k, mobile, W, H, light, at=0):
+def side(sheet, k, mobile, W, H):
     """Text on the left, picture on the right (below the text on a phone); all of it glides in from the left together."""
-    _, label, head, lines, flagged, _, shape = SCENES[k]
-    is_stack = shape == "stack"
+    _, label, head, lines, _, _, shape = SCENES[k]
     left = 28 if mobile else 52
-    room = W-2*left if mobile else 300 if is_stack else 352
-    if is_stack:
-        items, lines = lines, []
-        if not mobile: head = STACK_HEADS.get(head[0], head)
-    title = TITLES.get(head[0])
-    if title: lines = [l for l in lines if l != title+"."]
+    room = W-2*left if mobile else 352
     big = fit(head, 50 if mobile else 60, room)
-    ts = fit([title], 25 if mobile else 26, room, spacing=0, factor=.95) if title else 0
-    under = ts*1.2+6 if title else 0
-    ls = fit([label], 16 if mobile else 17, room-(44 if flagged else 0), spacing=0, factor=.95)
+    ls = fit([label], 16 if mobile else 17, room, spacing=0, factor=.95)
     bs = fit(lines, 18.5 if mobile else 19, room, spacing=0, factor=.95)
     lh, blh = big*1.04, bs*1.42
-    stores = shape == "citymap"
-    height = ls+16+big*.8+lh*(len(head)-1)+big*.22+under+(16+blh*len(lines) if lines else 0)+(62 if stores else 0)
+    height = ls+16+big*.8+lh*(len(head)-1)+big*.22+16+blh*len(lines)
     top = 34 if mobile else (H-height)/2
     say = lambda x, y, value, size, fill, weight, spacing: text(x, y, value, size, fill, weight, spacing).replace('text-anchor="middle" ', "")
-    y = top+ls*.8
-    words = f'<g transform="translate({left} {y-ls*.36-11:.1f}) scale(.78)"><g clip-path="url(#kn-flag)">{flag(flagged, 0, 0)}</g>{FLAG}</g>' if flagged else ""
-    words += say(left+(44 if flagged else 0), y, label, ls, P["body"], 600, 0)
+    words = say(left, top+ls*.8, label, ls, P["body"], 600, 0)
     y = top+ls+16+big*.8
     words += "".join(say(left-big*.04, y+i*lh, l, big, P["head"], 700, -.03) for i, l in enumerate(head))
     y += lh*(len(head)-1)+big*.22+16
-    if title:
-        words += say(left, y+ts*.6, title, ts, P["head"], 600, -.01)
-        y += under
     words += "".join(say(left, y+bs*.85+i*blh, l, bs, P["body"], 500, -.01) for i, l in enumerate(lines))
-    if stores:                              # the official badges, both 40 high
-        y += blh*len(lines)+20
-        words += badge("badge-app-store.svg", left, y, 119.7)+badge("badge-google-play.svg", left+131, y, 135)
-    if is_stack: return stack_grid(sheet, k, mobile, items, at+.12)+slide(sheet, k, at, words, (left, top))
-    # the picture
-    svg, vw, vh = VISUALS[shape](sheet, k, mobile or shape == "mic")
-    _, biggest, crop = SIZE.get(shape, (1.0, 1.0, False))
-    if mobile: x0, x1, y0, y1 = 10, W-10, top+height+24, H-22
+    draw, *biggest = VISUALS[shape]
+    svg, vw, vh = draw(sheet, k, mobile)
+    if mobile: x0, x1, y0, y1 = left, W-left, top+height+24, H-28
     else: x0, x1, y0, y1 = 424, W-18, 24, H-24
-    cx = (x0+x1)/2
-    if crop:                                # stands on the bottom edge
-        s = biggest if mobile else 1.2
-        y = y0+(0 if mobile else 26)
-    else:
-        s = min(biggest if mobile else 1.0 if shape in ("portrait", "baku") else 1.45, (x1-x0)/vw, (y1-y0)/vh)
-        y = y0+(y1-y0-vh*s)*(.4 if mobile else .5)
-    behind = glow(cx, y+min(vh*s, H-y)*.5, (x1-x0)*.62, H*.36, light, .7) if shape in ("laptop", "book", "interview", "window", "plug", "blocks", "citymap", "mic") else ""
-    picture = f'{behind}<g transform="translate({cx:.1f} {y:.1f}) scale({s:.3f})">{svg}</g>'
-    return slide(sheet, k, at+.12, picture, (cx, y+vh*s/2), push=DURATIONS[k])+slide(sheet, k, at, words, (left, top))
+    cx, s = (x0+x1)/2, min(biggest[mobile], (x1-x0)/vw, (y1-y0)/vh)
+    y = y0+(y1-y0-vh*s)*(.4 if mobile else .5)
+    picture = f'<g transform="translate({cx:.1f} {y:.1f}) scale({s:.3f})">{svg}</g>'
+    return slide(sheet, k, .12, picture, (cx, y+vh*s/2))+slide(sheet, k, 0, words, (left, top))
+
+# ---------- one screen that shows everything: a headline and a grid under it ----------
+def stack_file(name):
+    return name+P["logo"] if P["logo"] and os.path.exists(os.path.join(HERE, STACK_DIR, name+P["logo"]+".svg")) else name
+
+SHINE = [(0, "#8cc4ff", 0), (.3, "#8cc4ff", .5), (.5, "#ffffff", .9), (.7, "#8cc4ff", .5), (1, "#8cc4ff", 0)]
+BAND = 44                       # its width: narrower than a big icon, so the logo stays readable
+def lit(ident, icons, x, y, w, h, moving):
+    """Icons with a slanted band of light passing over them. The mask lets it show on the icons only; `moving` gives the animated attributes for a distance."""
+    lean = h*.364
+    return (f'<g id="{ident}">{icons}</g><mask id="{ident}-only" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}"><use href="#{ident}"/></mask>'
+            f'<g mask="url(#{ident}-only)"><g {moving(w+BAND+2*lean)}><rect transform="translate({x:.1f} {y+h:.1f}) skewX(-20)" x="{-BAND-lean:.1f}" y="{-h:.1f}" width="{BAND}" height="{h:.1f}" fill="url(#shine)"/></g></g>')
+def passes(sheet, k, times, length):
+    """The band crosses once at each of these times (seconds inside the scene) and waits out of sight in between."""
+    def moving(far):
+        go = lambda d: f"transform:translateX({d:.0f}px)"
+        return sheet.anim(k, [(0, go(0))]+[p for t in times for p in ((t-.01, go(0)), (t, go(0)), (t+length, go(far)), (t+length+.01, go(0)))])
+    return moving
+
+def company(sheet, k, c, x, y, w, h, file, name, mobile):
+    size = w*.62
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{w}" rx="{w*.235:.1f}" fill="#fff"{P["tile"]}/>'
+            +lit(f"kn-c-{file}", logo(file, round(x+(w-size)/2, 1), round(y+(w-size)/2, 1), round(size, 1)), x, y, w, w, passes(sheet, k, (1.2+c*.22, 2.7+c*.22), .85))
+            +text(x+w/2, y+w+32, name, 21, P["name"], 600, -.01))
+def product(sheet, k, c, x, y, w, h, file, name, mobile):
+    ih = h-30
+    sheet.defs.append(f'<clipPath id="kn-p-{file}"><rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{ih}" rx="12"/></clipPath>')
+    return (f'<image x="{x:.1f}" y="{y:.1f}" width="{w}" height="{ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#kn-p-{file})" href="{jpeg(f"../assets/{file}.jpg", 480)}"/>'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{ih}" rx="12" fill="none" stroke="{P["line"]}"/>'+text(x+w/2, y+ih+21, name, 16, P["name"], 600, -.01))
+# what draws one cell, then columns, cell width, cell height, gap across, gap down: desktop and phone
+GRIDS = {"companies": (company, (4, 132, 170, 44, 0), (2, 132, 176, 40, 26)),
+         "products": (product, (4, 184, 127, 14, 18), (2, 174, 112, 14, 9))}
+def board(sheet, k, mobile, W, H, light):
+    _, label, head, items, _, _, shape = SCENES[k]
+    draw, *sizes = GRIDS[shape]
+    cols, w, h, gx, gy = sizes[mobile]
+    rows = math.ceil(len(items)/cols)
+    ls = fit([label], 16 if mobile else 17, W-40, spacing=0, factor=.95)
+    big = fit(head, 46 if mobile else 54, W-(40 if mobile else 80))
+    gap = 26 if mobile else 34
+    gh = h*rows+gy*(rows-1)
+    top = (H-(ls+12+big+gap+gh))/2
+    y0 = top+ls+12+big+gap
+    words = text(W/2, top+ls*.8, label, ls, P["body"], 600, 0)+text(W/2, top+ls+12+big*.8, head[0], big, P["head"], 700, -.03)
+    columns = [[] for _ in range(cols)]                 # a column at a time, so the grid fills from left to right
+    for n, item in enumerate(items):
+        r, c = divmod(n, cols)
+        inrow = min(cols, len(items)-r*cols)
+        x = W/2-(w*inrow+gx*(inrow-1))/2+c*(w+gx)
+        columns[c].append(draw(sheet, k, c, x, y0+r*(h+gy), w, h, *item, mobile))
+    s = slide(sheet, k, .1, glow(W/2, y0+gh/2, W*.56, gh*.72, light, .75), (W/2, y0+gh/2))
+    return s+"".join(slide(sheet, k, .12+c*.6/cols, "".join(col), (W/2, y0+gh/2)) for c, col in enumerate(columns))+slide(sheet, k, 0, words, (W/2, top))
+
+# the stack on one screen, a card per area; the cards come in one after another in this order
+AREA_ORDER = ["Frontend", "Backend", "AI", "DevOps", "Cloud and data", "APIs and databases", "Caching", "Queues", "Real-time and P2P", "Low-code, no-code"]
+def stack_board(sheet, k, mobile, W, H, light):
+    items = {s[2][0]: s[3] for s in STACK}
+    assert sorted(items) == sorted(AREA_ORDER)
+    head = SCENES[k][2]
+    cols, w, h, gap, pad, fs = (2, 193, 98, 8, 11, 14) if mobile else (3, 260, 112, 11, 14, 16)
+    big = fit(head, 46 if mobile else 50, W-40)
+    inrow = [2]*5 if mobile else [3, 3, 4]        # cards in each row; a row always takes the whole width
+    assert sum(inrow) == len(AREA_ORDER)
+    rows, full = len(inrow), cols*w+(cols-1)*gap
+    gh = rows*h+(rows-1)*gap
+    top = (H-(big+(18 if mobile else 20)+gh))/2
+    y0, left = top+big+(18 if mobile else 20), (W-full)/2
+    places = [(r, c, count) for r, count in enumerate(inrow) for c in range(count)]
+    out = slide(sheet, k, .1, glow(W/2, y0+gh/2, W*.56, gh*.72, light, .75), (W/2, y0+gh/2))
+    cards = []
+    for n, area in enumerate(AREA_ORDER):
+        r, c, count = places[n]
+        cw = (full-(count-1)*gap)/count
+        x, y = left+c*(cw+gap), y0+r*(h+gap)
+        card = (f'<rect x="{x:.1f}" y="{y:.1f}" width="{cw:.1f}" height="{h}" rx="16" fill="{P["card"]}" stroke="{P["line"]}"/>'
+                +text(x+pad, y+pad+fs*.75, area, fs, P["head"], 700, -.01).replace('text-anchor="middle" ', ""))
+        icons, y1 = items[area], y+pad+fs+4
+        half = math.ceil(len(icons)/2)
+        lines = [icons] if len(icons) <= 5 else [icons[:half], icons[half:]]
+        step = (y+h-8-y1)/len(lines)
+        drawn = ""
+        for r, line in enumerate(lines):        # every row is spread over the whole width of its card; few icons are drawn bigger
+            pitch = (cw-2*pad)/len(line)
+            size = min((cw-2*pad)/max(map(len, lines))*.9, step-4, 42 if mobile else 54)
+            for m, (file, _) in enumerate(line):
+                drawn += logo(stack_file(file), round(x+pad+(m+.5)*pitch-size/2, 1), round(y1+r*step+(step-size)/2, 1), round(size, 1), STACK_DIR)
+        card += lit(f"kn-a{n}", drawn, x, y, cw, h, passes(sheet, k, (1.0+n*.45, 6.0+c*.2), 1))     # once when the card is in, once more over the whole board
+        cards.insert(0, slide(sheet, k, .3+n*.45, card, (x+cw/2, y+h/2)))      # under the earlier cards, so it comes out from behind them
+    return out+"".join(cards)+slide(sheet, k, 0, text(W/2, top+big*.8, head[0], big, P["head"], 700, -.03), (W/2, top))
+
+def globe(x, y, size):
+    r, c = size*.44, f'cx="{x+size/2:.1f}" cy="{y+size/2:.1f}"'
+    return (f'<g fill="none" stroke="{P["head"]}" stroke-width="{size*.055:.1f}" stroke-linecap="round"><circle {c} r="{r:.1f}"/><ellipse {c} rx="{r*.42:.1f}" ry="{r:.1f}"/>'
+            f'<path d="M{x+size/2-r:.1f} {y+size/2:.1f}h{2*r:.1f}"/></g>')
 
 def typewriter(sheet, k, head, cx, base, lh, size, fill, caret):
     """The title appears letter by letter with a caret. Each step is a full line whose untyped rest is invisible, so nothing moves in any font."""
@@ -395,45 +341,33 @@ def typewriter(sheet, k, head, cx, base, lh, size, fill, caret):
     return s+f'<g {sheet.anim(k, blink)}>{row(part(line, hidden)+bar)}</g>', end+.1
 
 def scene(sheet, k, mobile, W, H):
-    _, label, head, body, flagged, _, shape = SCENES[k]
-    d, cx, room = DURATIONS[k], W/2, W-(48 if mobile else 80)
-    mood = "baku" if shape == "baku" else "berlin" if shape == "berlin" else MOOD[k]
-    fill, light = P["head"], MOODS[mood]
-    centred, lines = shape in CENTRED, body
-    big = fit(head, (84 if mobile else 104), room)
-    if shape == "hello": big = big*.8 if body else fit(head, 76 if mobile else 104, room)
-    lh = big*1.04
-    label_size = 16 if mobile else 18
-    out = []
-    head_texts = lambda base, paint: "".join(text(cx, base+i*lh, l, big, paint, 700, -.03) for i, l in enumerate(head))
-    if centred:                             # beat 1 only: label, huge headline with a light sweep, text below
-        opening = "journey" in head[-1]         # "It starts in 2015." is a big line of its own, on a clean background
-        bs = fit(lines, (34 if mobile else 48) if opening else 19 if mobile else 23, room, spacing=0, factor=.95)
-        blh = bs*1.42
-        mark = (72 if mobile else 88) if any("LinkedIn" in l for l in lines) else 0   # the LinkedIn icon above the line that names it
-        gap = mark+18 if mark else 0
-        block = (label_size+22 if label else 0)+big*.8+lh*(len(head)-1)+big*.25+(22+gap+blh*len(lines) if lines else 0)
-        top = (H-block)/2
-        base = top+(label_size+22 if label else 0)+big*.8
-        if not opening: out.append(f'<g {sheet.anim(k, [(0, pose(0, 0, .8)), (0, pose(0, 0, .8), EASE), (1.4, pose(1), "linear"), (d, pose(1, 0, 1.08))], (cx, H/2))}>'
-                   f'{glow(cx, H/2, W*.6, H*.42, light, .55)}</g>')
-        if label:
-            out.append(rise(sheet, k, 0, text(cx, top+label_size*.8, label, label_size, P["label"], 600, 0), (cx, top), 30, .6))
-        typed = .3
-        if shape == "chapter":
-            title, typed = typewriter(sheet, k, head, cx, base, lh, big, fill, light)
-            out.append(title)
-        else: out.append(rise(sheet, k, 0, head_texts(base, fill), (cx, base), 48, .9, d))
-        y = base+lh*(len(head)-1)+big*.25+22
-        if lines:
-            icon_ = logo("linkedin", cx-mark/2, y, mark) if mark else ""
-            y += gap
-            out.append(rise(sheet, k, typed, icon_+"".join(text(cx, y+bs*.85+i*blh, l, bs, P["body"], 500, -.01) for i, l in enumerate(lines)), (cx, y), 24, .8))
-    else:
-        out.append(side(sheet, k, mobile, W, H, light))
-        if shape == "portrait": sheet.still_css = f"#kn-s{k}{{visibility:visible}}"     # what stays on screen with reduced motion
+    _, label, head, body, _, mood, shape = SCENES[k]
+    d, cx, light, room, out = DURATIONS[k], W/2, MOODS[mood], W-(48 if mobile else 80), []
+    behind = lambda: out.append(f'<g {sheet.anim(k, [(0, pose(0, 0, .8), EASE), (1.4, pose(1), "linear"), (d, pose(1, 0, 1.08))], (cx, H/2))}>{glow(cx, H/2, W*.6, H*.42, light, .55)}</g>')
+    if shape == "hello":
+        big = fit(head, 76 if mobile else 104, room)*.9
+        lh, bs = big*1.04, 21 if mobile else 27
+        base = (H-(big*.8+lh+big*.25+22+bs))/2+big*.8
+        behind()
+        out.append(rise(sheet, k, 0, "".join(text(cx, base+i*lh, l, big, P["head"], 700, -.03) for i, l in enumerate(head)), (cx, base), 48, .9))
+        out.append(slide(sheet, k, .3, text(cx, base+lh+big*.25+22+bs*.85, body[0], bs, P["body"], 500, -.01), (cx, base)))
+    elif shape == "contact":                # the ways to reach me, side by side (one under the other on a phone)
+        big, mark, ts = fit(head, 76 if mobile else 96, room), 72, 22
+        step = mark+ts+58
+        base = (H-(big+44+(step*2-32 if mobile else mark+22+ts)))/2+big*.8
+        behind()
+        title, typed = typewriter(sheet, k, head, cx, base, 0, big, P["head"], light)
+        out.append(title)
+        for i, (icon, where) in enumerate(body):
+            x, y = (cx, base+big*.2+44+i*step) if mobile else (cx+(-170, 170)[i], base+big*.2+44)
+            pic = globe(x-mark/2, y, mark) if icon == "globe" else logo(icon, x-mark/2, y, mark)
+            out.append(slide(sheet, k, typed-.3+i*.15, pic+text(x, y+mark+18+ts*.8, where, ts, P["name"], 600, -.01), (x, y)))
+    elif shape == "stack": out.append(stack_board(sheet, k, mobile, W, H, light))
+    elif shape in GRIDS: out.append(board(sheet, k, mobile, W, H, light))
+    else: out.append(side(sheet, k, mobile, W, H))
+    if shape == "portrait": sheet.still_css = f"#kn-s{k}{{visibility:visible}}"     # what stays on screen with reduced motion
     exit_ = [(0, "visibility:visible;"+pose(1)), (d-.34, "visibility:visible;"+pose(1), "cubic-bezier(.5,0,1,1)"),
-             (d-.002, "visibility:visible;"+pose(0, 0, 1.045)), (d, "visibility:hidden;"+pose(0))]
+             (d-.002, "visibility:visible;"+pose(0)), (d, "visibility:hidden;"+pose(0))]
     return f'<g {sheet.anim(k, exit_, (cx, H/2), "sc", f"kn-s{k}")}>{"".join(out)}</g>'
 
 def build(mobile, still=None, white=False):
@@ -442,7 +376,7 @@ def build(mobile, still=None, white=False):
     sheet = Sheet(still or 0)
     sheet.still_css = ""
     scenes = "".join(scene(sheet, k, mobile, W, H) for k in range(len(SCENES)))
-    colours = sorted({c for c in MOODS.values()} | set(BRAND.values()) | {"#2f7bff", "#ff5a7a", "#5e5ce6", "#14b8c6"})
+    colours = sorted({*MOODS.values(), "#ff1f1f"})
     top_down = 'x1="0" y1="0" x2="0" y2="1"'
     in_box = lambda x1, y1, x2, y2: f'gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"'
     defs = ""
@@ -450,13 +384,9 @@ def build(mobile, still=None, white=False):
     defs += (radial("kn-floor", [(0, P["floor"][0], P["floor"][1]), (.6, P["floor"][0], P["floor"][2]), (1, P["floor"][0], 0)])
              + grad("kn-fade", [(0, "#ffffff", 1), (1, "#ffffff", 0)], top_down)
              + grad("kn-edge", [(o, *c) for o, c in zip((0, .35, 1), P["edge"])])
-             + grad("kn-metal", [(o, c, 1) for o, c in zip((0, .45, 1), P["metal"])], top_down)
-             + grad("kn-glass", [(0, "#323236", 1), (.5, "#19191c", 1), (1, "#0e0e10", 1)])
-             + grad("kn-gloss", [(0, "#ffffff", .14), (1, "#ffffff", .02)], top_down)
              + grad("kn-stone", [(o, c, 1) for o, c in zip((0, .4, .75, 1), P["stone"])], in_box(0, 50, 0, 226))
              + grad("kn-gold", [(0, "#d8f3ff", 1), (.5, "#5fb2e0", 1), (1, "#1f5f94", 1)])
-             + grad("kn-ic", [(0, "#4df0c8", 1), (.55, "#23b8e6", 1), (1, "#3b6cf6", 1)], in_box(-70, 0, 70, 170))
-             + grad("kn-hi", [(0, "#ffffff", .5), (.3, "#ffffff", .12), (.55, "#ffffff", 0)], in_box(0, 0, 0, 170))
+             + grad("shine", SHINE, 'x1="0" y1="0" x2="1" y2="0"')
              + '<clipPath id="kn-flag"><rect x=".6" y=".6" width="40.8" height="26.8" rx="6"/></clipPath>'
              + f'<clipPath id="kn-frame"><rect width="{W}" height="{H}" rx="14"/></clipPath>')
     paused = "animation-play-state:paused!important;" if still is not None else ""
@@ -471,6 +401,53 @@ def build(mobile, still=None, white=False):
             f'<style>{css}</style><defs>{defs}{"".join(sheet.defs)}</defs><g clip-path="url(#kn-frame)"><rect width="{W}" height="{H}" fill="{P["bg"]}"/>{scenes}'
             f'<rect y="{H-2}" width="{W}" height="2" fill="{P["track"]}"/><rect class="pl" style="animation-delay:{-(still or 0):.2f}s" y="{H-2}" width="{W}" height="2" fill="{P["bar"]}"/></g></svg>')
 
+# ---------- the page: the same stack, split by area ----------
+AREAS = {False: [["Frontend", "Backend"], ["APIs and databases", "DevOps"], ["Cloud and data", "AI"], ["Caching", "Queues", "Real-time and P2P", "Low-code, no-code"]],
+         True: [["Frontend"], ["Backend"], ["APIs and databases"], ["DevOps"], ["Cloud and data"], ["AI"], ["Caching", "Low-code, no-code"], ["Queues"], ["Real-time and P2P"]]}
+def stack_picture(mobile, white):
+    P.update(LIGHT if white else DARK)
+    items = {s[2][0]: s[3] for s in STACK}
+    W, gap, pad, most = (420, 10, 12, 4) if mobile else (850, 12, 14, 5)
+    size, fs, head, line = (40, 13.5, 46, 92) if mobile else (36, 12.5, 48, 88)
+    s, y, shines, edge, usual = "", 1, 0, pad+6, pad
+    for row in AREAS[mobile]:
+        cols = [min(len(items[a]), 4 if "AI" in row else most) for a in row]
+        if mobile and len(row) == 1: cols = [min(most, len(items[row[0]]))]
+        pad = 10 if len(row) == 4 else usual
+        room = W-2-gap*(len(row)-1)
+        cell = (room-2*pad*len(row))/sum(cols)
+        need = [width(a, 18, -.02, 1)+2*edge for a in row]       # a card is never narrower than its title
+        tight = [cell*n+2*pad < w for n, w in zip(cols, need)]
+        if any(tight): cell = (room-sum(w if t else 2*pad for w, t in zip(need, tight)))/sum(n for n, t in zip(cols, tight) if not t)
+        cells = [(w-2*pad)/n if t else cell for n, w, t in zip(cols, need, tight)]
+        h, x = head+line*max(math.ceil(len(items[a])/c) for a, c in zip(row, cols))+(4 if any(" " in n for a in row for _, n in items[a][-3:]) else -6), 1
+        for area, n, cell in zip(row, cols, cells):
+            s += (f'<rect x="{x:.1f}" y="{y}" width="{cell*n+2*pad:.1f}" height="{h}" rx="18" fill="{P["card"]}" stroke="{P["line"]}"/>'
+                  +text(x+edge, y+31, area, 18, P["head"], 700, -.02).replace('text-anchor="middle" ', ""))
+            icons, names = "", ""
+            for i, (file, name) in enumerate(items[area]):
+                cx, cy = x+pad+cell*(i % n+.5), y+head+line*(i//n)
+                lines = [""]
+                for word in name.split():       # a name that is too wide goes on 2 lines
+                    joined = (lines[-1]+" "+word).strip()
+                    if width(joined, fs, 0, .95) <= cell-4 or not lines[-1]: lines[-1] = joined
+                    else: lines.append(word)
+                f = fit(lines, fs, cell-4, spacing=0, factor=.95)
+                icons += logo(stack_file(file), round(cx-size/2, 1), round(cy+4, 1), size, STACK_DIR)
+                names += "".join(text(cx, cy+size+20+j*fs*1.15, l, f, P["name"], 500, 0) for j, l in enumerate(lines))
+            wide = cell*n+2*pad
+            s += names+lit(f"icons{shines}", icons, x, y, wide, h, lambda far: f'class="shine" style="--go:{far:.0f}px;animation-delay:{shines*.35:.2f}s"')
+            shines += 1
+            x += wide+gap
+        y += h+gap
+    H = y-gap+1
+    alt = ". ".join(f'{a}: {", ".join(n for _, n in items[a])}' for row in AREAS[mobile] for a in row)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img"><title>{escape(alt)}</title>'
+            f'<style>text{{font-family:{FONT}}}.shine{{animation:shine 5s linear infinite}}'
+            '@keyframes shine{0%{transform:translateX(0)}30%,100%{transform:translateX(var(--go))}}'
+            '@media(prefers-reduced-motion:reduce){.shine{animation:none}}</style><defs>'
+            +grad("shine", SHINE, 'x1="0" y1="0" x2="1" y2="0"')+f'</defs>{s}</svg>')
+
 def write(out, still=None):
     for name, mobile, white in (("keynote", False, False), ("keynote-mobile", True, False), ("keynote-light", False, True)):
         with open(os.path.join(out, name+".svg"), "w") as f:
@@ -480,4 +457,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 2: write(sys.argv[2], float(sys.argv[1]))
     else:
         write(ASSETS)
+        for mobile in (False, True):
+            for white in (False, True):
+                with open(os.path.join(ASSETS, f"stack-{'light' if white else 'dark'}{'-mobile' if mobile else ''}.svg"), "w") as f: f.write(stack_picture(mobile, white))
         print(f"{len(SCENES)} scenes, {TOTAL:.1f} s")

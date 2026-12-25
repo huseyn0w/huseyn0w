@@ -3,7 +3,7 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/keynote-mobile.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/keynote-light.svg">
-  <img src="assets/keynote.svg" width="100%" alt="Elman Huseynov, Engineering Leader, Founder and Senior Full Stack Engineer in Berlin. Animated story: born in Baku, Freelance Developer from 2015, Pineparks, moved to Berlin in 2020, Scoutbee, Shopify Balance, Founding Engineer of the Brand Marketing AdTech team at Zalando. Founder of Elman Group, LearnByPractice, SmartHiring and BerlinArea. Leads cross-functional teams. Builds AI products: Agentic CMS, WordMCPress, Agentic Development Kit. Open to podcasts, technical hiring and interviewer training, AI adoption for business, and Engineering Leadership roles in Berlin and London.">
+  <img src="assets/keynote.svg" width="100%" alt="Elman Huseynov, Engineering Leader, Founder and Senior Full Stack Engineer in Berlin. Born in Baku, started his career there in 2015, moved to Berlin in 2020. 10 years of development. Companies: Pineparks, Scoutbee, Shopify, Zalando. Stack: frontend, backend, DevOps, data and AI. YouTube and podcasts. Own projects: LearnByPractice, SmartHiring, Wizard Chess, WordMCPress, Agentic CMS, Agentic Development Kit, BerlinArea, Vocabularify. Contact: linkedin.com/in/huseyn0w and helloelman.com.">
 </picture>
 </a>
 </p>
@@ -29,15 +29,34 @@
 
 I build engineering teams from zero, grow the people in them and stay close to the code. I also build AI products and help companies hire Developers.
 
-I've led and worked in cross-functional teams at 3 companies:
-
-- <img src="assets/logo-zalando.svg" height="18" align="absmiddle" alt=""> **Zalando:** I was the Founding Engineer of the Brand Marketing AdTech team, and I lead it today. My team: Junior, Mid-Level and Senior Full Stack Engineers, Data Engineers and a Product Manager.
-- <img src="assets/logo-shopify.svg" height="18" align="absmiddle" alt=""> **Shopify:** I built real-time features for Shopify Balance. My team: Senior Full Stack Engineers with a frontend focus, and DevOps.
-- <img src="assets/logo-scoutbee.svg" height="18" align="absmiddle" alt=""> **Scoutbee:** I was a Team Lead at this AI procurement startup. My team: Full Stack Engineers and Machine Learning Specialists.
-
-I'm also the Founder of [Elman Group](https://elman.group) (AI tools and developer products), [LearnByPractice](https://learnbypractice.pro) (an online school for Developers) and [SmartHiring](https://smarthiring.tech) (technical hiring and interviewer training). I also built [BerlinArea](https://elman.group/projects/berlinarea/), a Berlin city guide on the App Store and Google Play.
+I'm the Founder of [Elman Group](https://elman.group) (AI tools and developer products), [LearnByPractice](https://learnbypractice.pro) (an online school for Developers) and [SmartHiring](https://smarthiring.tech) (technical hiring and interviewer training). I also built [BerlinArea](https://elman.group/projects/berlinarea/), a Berlin city guide on the App Store and Google Play.
 
 [Website](https://helloelman.com) · [3D CV](https://cv.helloelman.com) · [LinkedIn](https://linkedin.com/in/huseyn0w) · [YouTube](https://www.youtube.com/@ElmanTechnology) · [Substack](https://elmantech.substack.com/) · [X](https://x.com/huseyn0w)
+
+## Where I've worked
+
+<table>
+<tr>
+<td width="80" align="center" valign="middle"><img src="assets/logo-zalando.svg" width="48" alt=""></td>
+<td valign="top"><b>Zalando</b><br>Engineering Team Lead<br><sub>since 2023</sub><br><br>I am the Founding Engineer of the Brand Marketing AdTech team, and I lead it today.<br><br>My team: Junior, Mid-Level and Senior Full Stack Engineers, Data Engineers and a Product Manager.</td>
+</tr>
+<tr>
+<td width="80" align="center" valign="middle"><img src="assets/logo-shopify.svg" width="48" alt=""></td>
+<td valign="top"><b>Shopify</b><br>Senior Full Stack Engineer<br><sub>2022 to 2023</sub><br><br>I built real-time features for Shopify Balance.<br><br>My team: Senior Full Stack Engineers with a frontend focus, and DevOps.</td>
+</tr>
+<tr>
+<td width="80" align="center" valign="middle"><img src="assets/logo-scoutbee.svg" width="48" alt=""></td>
+<td valign="top"><b>Scoutbee</b><br>Team Lead, Full Stack Engineer<br><sub>2020 to 2022</sub><br><br>I led a team at this AI procurement startup.<br><br>My team: Full Stack Engineers and Machine Learning Specialists.</td>
+</tr>
+<tr>
+<td width="80" align="center" valign="middle"><img src="tools/logos/pineparks.svg" width="48" alt=""></td>
+<td valign="top"><b>Pineparks</b><br>Full Stack Engineer<br><sub>2018 to 2020</sub><br><br>I built a warehouse system used across 5 countries.</td>
+</tr>
+<tr>
+<td width="80" align="center" valign="middle"><img src="assets/logo-freelance.svg" width="48" alt=""></td>
+<td valign="top"><b>Freelance</b><br>Freelance Developer<br><sub>2015 to 2020</sub><br><br>I started in Azerbaijan, where I was born. In 2020 I moved to Berlin.</td>
+</tr>
+</table>
 
 ## What I can do for you
 
@@ -50,15 +69,14 @@ I'm also the Founder of [Elman Group](https://elman.group) (AI tools and develop
 
 ## Tech stack I've worked with
 
-- **Frontend:** <ruby><sup><ruby><img src="assets/stack/typescript.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;TypeScript</ruby> · <ruby><sup><ruby><img src="assets/stack/javascript.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;JavaScript</ruby> · <ruby><sup><ruby><img src="assets/stack/react.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;React</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/nextjs-dark.svg"><img src="assets/stack/nextjs.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;Next.js</ruby> · <ruby><sup><ruby><img src="assets/stack/inertiajs.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Inertia</ruby> · <ruby><sup><ruby><img src="assets/stack/reactnative.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;React Native</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/threejs-dark.svg"><img src="assets/stack/threejs.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;three.js</ruby>
-- **Backend:** <ruby><sup><ruby><img src="assets/stack/python.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Python</ruby> · <ruby><sup><ruby><img src="assets/stack/php.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;PHP</ruby> · <ruby><sup><ruby><img src="assets/stack/nodejs.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Node.js</ruby> · <ruby><sup><ruby><img src="assets/stack/nestjs.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;NestJS</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/django-dark.svg"><img src="assets/stack/django.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;Django</ruby> · <ruby><sup><ruby><img src="assets/stack/fastapi.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;FastAPI</ruby> · <ruby><sup><ruby><img src="assets/stack/laravel.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Laravel</ruby> · <ruby><sup><ruby><img src="assets/stack/rails.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Ruby on Rails</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/wordpress-dark.svg"><img src="assets/stack/wordpress.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;WordPress</ruby>
-- **APIs and databases:** <ruby><sup><ruby><img src="assets/stack/restapi.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;REST API</ruby> · <ruby><sup><ruby><img src="assets/stack/graphql.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;GraphQL</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/grpc-dark.svg"><img src="assets/stack/grpc.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;gRPC</ruby> · <ruby><sup><ruby><img src="assets/stack/postgresql.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;PostgreSQL</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/mysql-dark.svg"><img src="assets/stack/mysql.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;MySQL</ruby> · <ruby><sup><ruby><img src="assets/stack/dynamodb.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;DynamoDB</ruby> · <ruby><sup><ruby><img src="assets/stack/mongodb.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;MongoDB</ruby>
-- **Caching:** <ruby><sup><ruby><img src="assets/stack/redis.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Redis</ruby> · <ruby><sup><ruby><img src="assets/stack/memcached.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Memcached</ruby>
-- **Queues:** <ruby><sup><ruby><img src="assets/stack/rabbitmq.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;RabbitMQ</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/apachekafka-dark.svg"><img src="assets/stack/apachekafka.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;Apache Kafka</ruby> · <ruby><sup><ruby><img src="assets/stack/amazonsqs.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Amazon SQS</ruby>
-- **Real-time and P2P:** <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/websocket-dark.svg"><img src="assets/stack/websocket.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;WebSocket</ruby> · <ruby><sup><ruby><img src="assets/stack/socketio.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Socket.IO</ruby> · <ruby><sup><ruby><img src="assets/stack/webrtc.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;WebRTC</ruby>
-- **DevOps:** <ruby><sup><ruby><img src="assets/stack/docker.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Docker</ruby> · <ruby><sup><ruby><img src="assets/stack/kubernetes.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Kubernetes</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/ansible-dark.svg"><img src="assets/stack/ansible.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;Ansible</ruby> · <ruby><sup><ruby><img src="assets/stack/terraform.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Terraform</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/cypressio-dark.svg"><img src="assets/stack/cypressio.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;Cypress</ruby> · <ruby><sup><ruby><img src="assets/stack/playwright.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Playwright</ruby> · <ruby><sup><ruby><img src="assets/stack/grafana.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Grafana</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/datadog-dark.svg"><img src="assets/stack/datadog.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;Datadog</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/splunk-dark.svg"><img src="assets/stack/splunk.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;Splunk</ruby> · CI/CD
-- **Cloud and data:** <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/amazonwebservices-dark.svg"><img src="assets/stack/amazonwebservices.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;AWS</ruby> · <ruby><sup><ruby><img src="assets/stack/googlecloud.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;GCP</ruby> · <ruby><sup><ruby><img src="assets/stack/googlebigquery.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;BigQuery</ruby> · <ruby><sup><ruby><img src="assets/stack/databricks.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Databricks</ruby> · <ruby><sup><ruby><img src="assets/stack/apacheairflow.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Apache Airflow</ruby>
-- **AI:** <ruby><sup><ruby><img src="assets/stack/claudecode.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Claude Code</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/openai-dark.svg"><img src="assets/stack/openai.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;ChatGPT and OpenAI API</ruby> · <ruby><sup><ruby><img src="assets/stack/claude.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Claude API</ruby> · <ruby><sup><ruby><img src="assets/stack/googlegemini.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;Gemini</ruby> · <ruby><sup><ruby><img src="assets/stack/n8n.svg" height="18" align="texttop" alt=""><rt></rt></ruby></sup>&nbsp;n8n</ruby> · <ruby><sup><ruby><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/modelcontextprotocol-dark.svg"><img src="assets/stack/modelcontextprotocol.svg" height="18" align="texttop" alt=""></picture><rt></rt></ruby></sup>&nbsp;MCP</ruby> · AI agents · RAG · Evals
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/stack-light-mobile.svg">
+  <source media="(max-width: 600px)" srcset="assets/stack-dark-mobile.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
+  <img src="assets/stack-dark.svg" width="100%" alt="Frontend: TypeScript, JavaScript, React, Next.js, Inertia, React Native, three.js. Backend: Python, PHP, Node.js, NestJS, Django, FastAPI, Laravel, Ruby on Rails, WordPress. APIs and databases: REST API, GraphQL, gRPC, PostgreSQL, MySQL, DynamoDB, MongoDB, Elasticsearch. Caching: Redis, Memcached. Queues: RabbitMQ, Apache Kafka, Amazon SQS. Real-time and P2P: WebSocket, Socket.IO, WebRTC. DevOps: Docker, Kubernetes, Ansible, Terraform, Cypress, Playwright, Grafana, Datadog, Splunk. Cloud and data: AWS, GCP, BigQuery, Databricks, Apache Airflow, On-premise servers. AI: Claude Code, ChatGPT, Claude API, Gemini, MCP, RAG, Agent harness. Low-code, no-code: n8n, Make.">
+</picture>
+
+Also: OpenAI API, AI agents, Evals and CI/CD.
 
 ## My products and AI projects
 
@@ -165,4 +183,4 @@ Yes. He's open to Engineering Leadership roles in Berlin and London. The best wa
 
 <sub>Also on [Medium](https://medium.com/@huseyn0w) · [DEV](https://dev.to/huseyn0w) · [Stack Overflow](https://stackoverflow.com/users/9152717) · [CodePen](https://codepen.io/huseyn0w)</sub>
 
-<sub>Baku photo in the header: [Rufatazizzade](https://commons.wikimedia.org/wiki/File:Baku_Boulevard_2024.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), cropped</sub>
+<sub>Flame Towers in the header are traced from a photo by [Rufatazizzade](https://commons.wikimedia.org/wiki/File:Baku_Boulevard_2024.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)</sub>
