@@ -17,20 +17,21 @@ STACK = [(round(len(l)*.35+3.2, 1), "My Working Stack", [name], l, None, None, "
     ("Queues", [("rabbitmq", "RabbitMQ"), ("apachekafka", "Apache Kafka"), ("amazonsqs", "Amazon SQS")]),
     ("Real-time and P2P", [("websocket", "WebSocket"), ("socketio", "Socket.IO"), ("webrtc", "WebRTC")]),
     ("DevOps", [("docker", "Docker"), ("kubernetes", "Kubernetes"), ("ansible", "Ansible"), ("terraform", "Terraform"), ("cypressio", "Cypress"),
-                ("playwright", "Playwright"), ("grafana", "Grafana"), ("datadog", "Datadog")]),
+                ("playwright", "Playwright"), ("grafana", "Grafana"), ("datadog", "Datadog"), ("splunk", "Splunk")]),
     ("Cloud and data", [("amazonwebservices", "AWS"), ("googlecloud", "GCP"), ("googlebigquery", "BigQuery"), ("databricks", "Databricks"),
                         ("apacheairflow", "Apache Airflow")]),
     ("AI", [("claudecode", "Claude Code"), ("openai", "ChatGPT"), ("claude", "Claude API"), ("googlegemini", "Gemini"), ("n8n", "n8n"), ("modelcontextprotocol", "MCP")])]]
 SCENES = [                  # seconds, small label, headline lines, text lines, flag, logo (tools/logos), star shape
     # "hello" and "chapter" are title screens: centred text with the stars around it
-    (4.0, "Hello, dear guest", ["Welcome to my", "GitHub profile"], ["Nice to see you here.", "Let me tell you my story."], None, None, "hello"),
+    (2.8, "", ["Hello,", "dear guest"], [], None, None, "hello"),
+    (4.0, "", ["Welcome to my", "GitHub profile"], ["Nice to see you here.", "Let me tell you my story."], None, None, "hello"),
     (4.0, "I'm", ["Elman", "Huseynov"], ["Engineering Leader, Founder", "and Senior Full Stack Engineer in Berlin."], None, None, "portrait"),
     (4.0, "Azerbaijan", ["I was born", "in Baku"], ["The capital of Azerbaijan,", "on the Caspian Sea."], "az", None, "baku"),
 
-    (3.6, "Let me tell you about", ["My journey"], ["It starts in 2015."], None, None, "chapter"),
+    (3.6, "", ["Let me tell you", "about my journey"], ["It starts in 2015."], None, None, "chapter"),
     (4.0, "2015 to 2020", ["Freelancer"], ["I worked as a Freelance Developer", "in Azerbaijan."], "az", None, "laptop"),
     (4.0, "2018 to 2020", ["Pineparks"], ["Full Stack Engineer.", "I built a warehouse system", "used across 5 countries."], "az", "pineparks", "warehouse"),
-    (4.0, "Germany, 2020", ["I moved", "to Berlin"], ["I've lived and worked here since."], "de", None, "berlin"),
+    (4.0, "Germany", ["In 2020", "I moved", "to Berlin"], ["I've lived and worked here since."], "de", None, "berlin"),
     (4.0, "2020 to 2022, cross-functional team", ["Scoutbee"], ["I led Full Stack Engineers and", "Machine Learning Specialists", "at an AI procurement startup."], None, "scoutbee", "hive"),
     (4.0, "2022 to 2023, cross-functional team", ["Shopify"], ["I built Shopify Balance features with", "Senior Full Stack Engineers", "and DevOps."], None, "shopify", "bag"),
     (4.0, "Since 2023, cross-functional team", ["Zalando"], ["I was the Founding Engineer of the", "Brand Marketing AdTech team. I lead it:", "Junior to Senior Engineers,", "Data Engineers, a Product Manager."], None, "zalando", "shirt"),
@@ -42,14 +43,14 @@ SCENES = [                  # seconds, small label, headline lines, text lines, 
     (4.0, "Founder", ["Elman Group"], ["My own company: AI tools", "and products for Developers."], None, "elman-group", "spark"),
     (4.0, "Founder", ["LearnByPractice"], ["My online school for Developers.", "Next up: a course on building", "Generative AI applications."], None, "learnbypractice", "book"),
     (4.0, "Founder", ["SmartHiring"], ["Technical hiring and interviewer", "training for engineering teams.", "100+ interviews behind me."], None, "smarthiring", "interview"),
-    (4.0, "Founder, on the App Store", ["BerlinArea"], ["My city guide on a treasure map.", "127 places in Berlin.", "It works offline."], None, "berlinarea", "citymap"),
+    (4.0, "Founder, on the App Store and Google Play", ["BerlinArea"], ["My city guide on a treasure map.", "127 places in Berlin.", "It works offline."], None, "berlinarea", "citymap"),
 
     (3.6, "I build with AI", ["Products that", "AI can run"], ["Agents, MCP and developer tools."], None, None, "chapter"),
     (4.0, "AI product, open source", ["Agentic CMS"], ["A website you run by talking", "to Claude or ChatGPT.", "It has its own MCP server."], None, None, "window"),
     (4.0, "AI product, coming soon", ["WordMCPress"], ["A WordPress plugin that lets", "AI agents work on your site safely."], None, None, "plug"),
     (4.0, "AI tooling, open source", ["Agentic", "Dev Kit"], ["Engineering rules for Claude Code,", "Codex, Copilot and Cursor."], None, None, "blocks"),
 
-    (3.6, "On camera and on air", ["I like to talk", "about it too"], ["Videos and podcasts."], None, None, "chapter"),
+    (3.6, "On camera and on air", ["I love to", "join podcasts"], ["Videos and podcasts."], None, None, "chapter"),
     (4.0, "On YouTube", ["YouTuber"], ["I talk about tech, careers", "and hiring."], None, "youtube", "screen"),
     (4.0, "On air", ["Podcaster"], ["I talk about hiring", "and working in Germany."], None, None, "mic"),
 

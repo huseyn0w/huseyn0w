@@ -1,9 +1,9 @@
 <p>
 <a href="https://elman.group">
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/story-dark-mobile.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/story-light.svg">
-  <img src="assets/story-dark.svg" width="100%" alt="Elman Huseynov, Engineering Leader, Founder and Senior Full Stack Engineer in Berlin. Animated story: born in Baku, Freelance Developer from 2015, Pineparks, moved to Berlin in 2020, Scoutbee, Shopify Balance, Founding Engineer of the Brand Marketing AdTech team at Zalando. Founder of Elman Group, LearnByPractice, SmartHiring and BerlinArea. Leads cross-functional teams. Builds AI products: Agentic CMS, WordMCPress, Agentic Development Kit. Open to podcasts, technical hiring and interviewer training, AI adoption for business, and Engineering Leadership roles in Berlin and London.">
+  <source media="(max-width: 600px)" srcset="assets/keynote-mobile.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/keynote-light.svg">
+  <img src="assets/keynote.svg" width="100%" alt="Elman Huseynov, Engineering Leader, Founder and Senior Full Stack Engineer in Berlin. Animated story: born in Baku, Freelance Developer from 2015, Pineparks, moved to Berlin in 2020, Scoutbee, Shopify Balance, Founding Engineer of the Brand Marketing AdTech team at Zalando. Founder of Elman Group, LearnByPractice, SmartHiring and BerlinArea. Leads cross-functional teams. Builds AI products: Agentic CMS, WordMCPress, Agentic Development Kit. Open to podcasts, technical hiring and interviewer training, AI adoption for business, and Engineering Leadership roles in Berlin and London.">
 </picture>
 </a>
 </p>
@@ -35,7 +35,7 @@ I've led and worked in cross-functional teams at 3 companies:
 - <img src="assets/logo-shopify.svg" height="18" align="absmiddle" alt=""> **Shopify:** I built real-time features for Shopify Balance. My team: Senior Full Stack Engineers with a frontend focus, and DevOps.
 - <img src="assets/logo-scoutbee.svg" height="18" align="absmiddle" alt=""> **Scoutbee:** I was a Team Lead at this AI procurement startup. My team: Full Stack Engineers and Machine Learning Specialists.
 
-I'm also the Founder of [Elman Group](https://elman.group) (AI tools and developer products), [LearnByPractice](https://learnbypractice.pro) (an online school for Developers) and [SmartHiring](https://smarthiring.tech) (technical hiring and interviewer training). I also built [BerlinArea](https://elman.group/projects/berlinarea/), a Berlin city guide on the App Store.
+I'm also the Founder of [Elman Group](https://elman.group) (AI tools and developer products), [LearnByPractice](https://learnbypractice.pro) (an online school for Developers) and [SmartHiring](https://smarthiring.tech) (technical hiring and interviewer training). I also built [BerlinArea](https://elman.group/projects/berlinarea/), a Berlin city guide on the App Store and Google Play.
 
 [Website](https://helloelman.com) · [3D CV](https://cv.helloelman.com) · [LinkedIn](https://linkedin.com/in/huseyn0w) · [YouTube](https://www.youtube.com/@ElmanTechnology) · [Substack](https://elmantech.substack.com/) · [X](https://x.com/huseyn0w)
 
@@ -46,7 +46,7 @@ I'm also the Founder of [Elman Group](https://elman.group) (AI tools and develop
 - **Bring AI into your business.** I put AI agents into your business processes. I build such products myself, so you can check my work first. [What I've built](for/founders.md#ai-adoption-for-your-business).
 - **Speak on your podcast or at your event.** Your audience gets real stories about hiring Engineers and bringing AI into a business. [Invite me](https://helloelman.com/speaking/).
 
-Write to me on [LinkedIn](https://linkedin.com/in/huseyn0w).
+<img src="tools/logos/linkedin.svg" height="20" align="absmiddle" alt="">&nbsp;Write to me on [LinkedIn](https://linkedin.com/in/huseyn0w).
 
 ## Tech stack I've worked with
 
@@ -56,7 +56,7 @@ Write to me on [LinkedIn](https://linkedin.com/in/huseyn0w).
 - **Caching:** <img src="assets/stack/redis.svg" height="18" align="absmiddle" alt="">&nbsp;Redis · <img src="assets/stack/memcached.svg" height="18" align="absmiddle" alt="">&nbsp;Memcached
 - **Queues:** <img src="assets/stack/rabbitmq.svg" height="18" align="absmiddle" alt="">&nbsp;RabbitMQ · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/apachekafka-dark.svg"><img src="assets/stack/apachekafka.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Apache Kafka · <img src="assets/stack/amazonsqs.svg" height="18" align="absmiddle" alt="">&nbsp;Amazon SQS
 - **Real-time and P2P:** <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/websocket-dark.svg"><img src="assets/stack/websocket.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;WebSocket · <img src="assets/stack/socketio.svg" height="18" align="absmiddle" alt="">&nbsp;Socket.IO · <img src="assets/stack/webrtc.svg" height="18" align="absmiddle" alt="">&nbsp;WebRTC
-- **DevOps:** <img src="assets/stack/docker.svg" height="18" align="absmiddle" alt="">&nbsp;Docker · <img src="assets/stack/kubernetes.svg" height="18" align="absmiddle" alt="">&nbsp;Kubernetes · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/ansible-dark.svg"><img src="assets/stack/ansible.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Ansible · <img src="assets/stack/terraform.svg" height="18" align="absmiddle" alt="">&nbsp;Terraform · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/cypressio-dark.svg"><img src="assets/stack/cypressio.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Cypress · <img src="assets/stack/playwright.svg" height="18" align="absmiddle" alt="">&nbsp;Playwright · <img src="assets/stack/grafana.svg" height="18" align="absmiddle" alt="">&nbsp;Grafana · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/datadog-dark.svg"><img src="assets/stack/datadog.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Datadog · CI/CD
+- **DevOps:** <img src="assets/stack/docker.svg" height="18" align="absmiddle" alt="">&nbsp;Docker · <img src="assets/stack/kubernetes.svg" height="18" align="absmiddle" alt="">&nbsp;Kubernetes · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/ansible-dark.svg"><img src="assets/stack/ansible.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Ansible · <img src="assets/stack/terraform.svg" height="18" align="absmiddle" alt="">&nbsp;Terraform · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/cypressio-dark.svg"><img src="assets/stack/cypressio.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Cypress · <img src="assets/stack/playwright.svg" height="18" align="absmiddle" alt="">&nbsp;Playwright · <img src="assets/stack/grafana.svg" height="18" align="absmiddle" alt="">&nbsp;Grafana · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/datadog-dark.svg"><img src="assets/stack/datadog.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Datadog · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/splunk-dark.svg"><img src="assets/stack/splunk.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;Splunk · CI/CD
 - **Cloud and data:** <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/amazonwebservices-dark.svg"><img src="assets/stack/amazonwebservices.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;AWS · <img src="assets/stack/googlecloud.svg" height="18" align="absmiddle" alt="">&nbsp;GCP · <img src="assets/stack/googlebigquery.svg" height="18" align="absmiddle" alt="">&nbsp;BigQuery · <img src="assets/stack/databricks.svg" height="18" align="absmiddle" alt="">&nbsp;Databricks · <img src="assets/stack/apacheairflow.svg" height="18" align="absmiddle" alt="">&nbsp;Apache Airflow
 - **AI:** <img src="assets/stack/claudecode.svg" height="18" align="absmiddle" alt="">&nbsp;Claude Code · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/openai-dark.svg"><img src="assets/stack/openai.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;ChatGPT and OpenAI API · <img src="assets/stack/claude.svg" height="18" align="absmiddle" alt="">&nbsp;Claude API · <img src="assets/stack/googlegemini.svg" height="18" align="absmiddle" alt="">&nbsp;Gemini · <img src="assets/stack/n8n.svg" height="18" align="absmiddle" alt="">&nbsp;n8n · <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/modelcontextprotocol-dark.svg"><img src="assets/stack/modelcontextprotocol.svg" height="18" align="absmiddle" alt=""></picture>&nbsp;MCP · AI agents · RAG · Evals
 
@@ -120,9 +120,10 @@ Write to me on [LinkedIn](https://linkedin.com/in/huseyn0w).
 <td width="50%" valign="top">
 <a href="https://elman.group/projects/berlinarea/"><img src="assets/berlinarea.jpg" width="100%" alt="BerlinArea"></a>
 <h3><a href="https://elman.group/projects/berlinarea/">BerlinArea</a></h3>
-<p>Berlin city guide on a vintage treasure map. 127 places with history, search and favourites. Works offline. Live on the App Store.</p>
+<p>Berlin city guide on a vintage treasure map. 127 places with history, search and favourites. Works offline. Live on the App Store and Google Play.</p>
 <p><sub>React Native · Expo · MapLibre</sub></p>
-<p><a href="https://elman.group/projects/berlinarea/">Open</a> · <a href="https://apps.apple.com/de/app/berlinarea/id6800939760">App Store</a></p>
+<p><a href="https://elman.group/projects/berlinarea/">Open</a></p>
+<p><a href="https://apps.apple.com/de/app/berlinarea/id6800939760"><img src="assets/badge-app-store.svg" height="40" alt="Download on the App Store"></a>&nbsp;&nbsp;<a href="https://play.google.com/store/apps/details?id=group.elman.berlincityguide"><img src="assets/badge-google-play.svg" height="40" alt="Get it on Google Play"></a></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://elman.group/projects/vocabularify/"><img src="assets/vocabularify.jpg" width="100%" alt="Vocabularify"></a>
@@ -163,3 +164,5 @@ Zalando (since 2023), Shopify (2022 to 2023), Scoutbee (2020 to 2022) and Pinepa
 Yes. He's open to Engineering Leadership roles in Berlin and London. The best way to reach him is [LinkedIn](https://linkedin.com/in/huseyn0w).
 
 <sub>Also on [Medium](https://medium.com/@huseyn0w) · [DEV](https://dev.to/huseyn0w) · [Stack Overflow](https://stackoverflow.com/users/9152717) · [CodePen](https://codepen.io/huseyn0w)</sub>
+
+<sub>Baku photo in the header: [Rufatazizzade](https://commons.wikimedia.org/wiki/File:Baku_Boulevard_2024.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), cropped</sub>
