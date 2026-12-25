@@ -178,7 +178,7 @@ def podcasts(sheet, k, mobile):
         s += (f'<g transform="translate({x} {y}) rotate({turn})"><rect x="-166" y="-90" width="332" height="194" rx="24" fill="#000" opacity="{P["shade"]}"/>'
               f'<image clip-path="url(#kn-pc{k}-{i})" x="-160" y="-90" width="320" height="180" preserveAspectRatio="xMidYMid slice" href="{jpeg(f"../assets/{name}.jpg", 640)}"/>'
               '<rect x="-160" y="-90" width="320" height="180" rx="18" fill="none" stroke="url(#kn-edge)" stroke-width="1.6"/></g>')
-    return s, (390 if mobile else 604), (346 if mobile else 224)
+    return s, (424 if mobile else 604), (346 if mobile else 224)
 
 def framed(ident, href, w, h):
     """A plain photo with rounded corners, nothing drawn over it."""
